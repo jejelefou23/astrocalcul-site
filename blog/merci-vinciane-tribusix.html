@@ -1,0 +1,174 @@
+---
+root: "../"
+section: "blog"
+hide_lang: true
+---
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Merci à Vinciane Hodiamont (TribuSix), testeuse d'AstroCalcul sur Android | AstroCalcul</title>
+    <meta name="description" content="Un grand merci à Vinciane Hodiamont, maman de six filles, autrice et créatrice de TribuSix, qui a testé la version Android d'AstroCalcul. Présentation de son univers.">
+
+    <link rel="canonical" href="https://astrocalcul.com/blog/merci-vinciane-tribusix.html" />
+    <link rel="icon" type="image/png" href="../assets/logo.png">
+    <link rel="apple-touch-icon" href="../assets/logo.png">
+
+    <meta property="og:site_name" content="AstroCalcul" />
+    <meta property="og:title" content="Merci à Vinciane Hodiamont, testeuse d'AstroCalcul sur Android" />
+    <meta property="og:description" content="Un grand merci à Vinciane Hodiamont, maman de six filles, autrice et créatrice de TribuSix, qui a testé la version Android d'AstroCalcul. Présentation de son univers." />
+    <meta property="og:image" content="https://astrocalcul.com/assets/og-banner.png" />
+    <meta property="og:url" content="https://astrocalcul.com/blog/merci-vinciane-tribusix.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:locale" content="fr_FR" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org", "@type": "Article",
+      "headline": "Merci à Vinciane Hodiamont, testeuse d'AstroCalcul sur Android",
+      "description": "Un grand merci à Vinciane Hodiamont, maman de six filles, autrice et créatrice de TribuSix, qui a testé la version Android d'AstroCalcul. Présentation de son univers.",
+      "image": "https://astrocalcul.com/assets/og-banner.png",
+      "author": { "@type": "Person", "name": "Fanny Reignier", "url": "https://www.linkedin.com/in/fanny-reignier/" },
+      "publisher": { "@type": "Organization", "name": "AstroCalcul", "logo": { "@type": "ImageObject", "url": "https://astrocalcul.com/assets/logo.png" } },
+      "mainEntityOfPage": "https://astrocalcul.com/blog/merci-vinciane-tribusix.html", "inLanguage": "fr"
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: {
+            colors: { space: { 900: '#0B0B1E', 800: '#141432', 700: '#1D1D4A' }, cosmic: { pink: '#FF2E93', purple: '#A12EFF', blue: '#2E93FF', cyan: '#00F0FF', green: '#00FF87' } },
+            fontFamily: { sans: ['Nunito','ui-sans-serif','system-ui','sans-serif'], display: ['Fredoka','Nunito','sans-serif'] }
+        } } }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Nunito', sans-serif; background-color: #0B0B1E; overflow-x: hidden; }
+        .cosmic-glow { filter: blur(120px); opacity: 0.15; pointer-events: none; }
+        .glass-panel { background: rgba(20, 20, 50, 0.6); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .article-body h2 { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: 1.6rem; line-height: 1.3; margin-top: 2.5rem; margin-bottom: 1rem; color: #fff; }
+        .article-body p { color: #d1d5db; line-height: 1.8; margin-bottom: 1.1rem; }
+        .article-body ul { color: #d1d5db; line-height: 1.8; margin-bottom: 1.1rem; padding-left: 1.4rem; list-style: disc; }
+        .article-body li { margin-bottom: 0.4rem; }
+        .article-body strong { color: #fff; }
+    </style>
+    <!-- Umami Analytics (sans cookie, sans donnee personnelle) -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="89600733-b04f-492a-99ce-688a591b4dfc"></script>
+</head>
+<body class="text-white relative min-h-screen">
+
+    <canvas id="stars-canvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none"></canvas>
+    <div class="fixed top-1/4 left-1/4 w-[400px] h-[400px] bg-cosmic-purple rounded-full cosmic-glow -z-10"></div>
+    <div class="fixed bottom-1/4 right-1/4 w-[500px] h-[500px] bg-cosmic-blue rounded-full cosmic-glow -z-10"></div>
+
+    {% include header.html %}
+
+    <main class="max-w-3xl mx-auto px-6 md:px-8 py-12">
+
+        <nav class="text-xs text-gray-500 font-bold mb-6 flex flex-wrap items-center gap-2">
+            <a href="../index.html" data-i18n="bc_home" class="hover:text-cosmic-cyan">Accueil</a>
+            <span>›</span>
+            <a href="./index.html" data-i18n="bc_blog" class="hover:text-cosmic-cyan">Conseils & articles</a>
+            <span>›</span>
+            <span class="text-gray-400">Merci Vinciane</span>
+        </nav>
+
+        <article class="glass-panel rounded-3xl p-6 md:p-10">
+            <span class="text-xs font-extrabold tracking-widest text-cosmic-purple uppercase font-display">Merci</span>
+            <h1 class="text-3xl md:text-4xl font-display font-bold leading-tight mt-3 mb-2">Merci à Vinciane Hodiamont, testeuse d'AstroCalcul sur Android</h1>
+
+            <div class="mb-6 rounded-2xl p-4 border border-cosmic-cyan/20 bg-cosmic-cyan/5 flex flex-col sm:flex-row sm:items-center gap-3">
+                <p class="text-sm text-gray-300 flex-1"><a href="../application-calcul-mental-enfants.html" data-i18n="topcta_title" class="font-display font-bold text-white hover:text-cosmic-cyan">AstroCalcul, l'application de calcul mental pour enfants dès 6 ans</a><span data-i18n="topcta_text"> Un jeu spatial pour s'entraîner chaque jour aux additions, soustractions, tables et divisions. Sans pub, sans abonnement.</span></p>
+                <div class="flex gap-2 shrink-0">
+                    <a href="https://apps.apple.com/us/app/astrocalcul/id6760236661" data-umami-event="clic-app-store" target="_blank" rel="noopener noreferrer" class="bg-white text-space-900 font-black text-xs px-4 py-2 rounded-full font-display hover:scale-105 transition-transform">App Store</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.JeremProd.AstroCalcul" data-umami-event="clic-google-play" target="_blank" rel="noopener noreferrer" class="bg-white text-space-900 font-black text-xs px-4 py-2 rounded-full font-display hover:scale-105 transition-transform">Google Play</a>
+                </div>
+            </div>
+
+            <div class="article-body">
+                <p>AstroCalcul est une application faite par un papa développeur, seul, le soir après le travail. Autant dire qu'un regard extérieur, c'est précieux. Avant d'arriver sur Android, l'application a été testée par des parents, et l'une d'entre eux mérite un vrai merci : <strong>Vinciane Hodiamont</strong>.</p>
+                <p>Je lui avais promis un billet et un lien vers son site. Les voici.</p>
+
+                <h2>Qui est Vinciane ?</h2>
+                <p>Vinciane est maman de six filles, autrice et créatrice de <strong>TribuSix</strong>. Elle a également travaillé pendant quinze ans dans le domaine de l'enfance. Elle le dit elle-même : elle n'est ni psychologue ni thérapeute, et ne prétend pas détenir de solution miracle. Ce qu'elle partage s'appuie sur son vécu de maman, son expérience professionnelle et tout ce qu'elle a appris au fil du parcours de sa famille.</p>
+
+                <h2>TribuSix, un espace pour les familles</h2>
+                <p>TribuSix est né d'un souhait simple : qu'aucun parent ne se sente perdu et que chaque enfant se sente compris. Sur son site, Vinciane propose des livres, des guides, des outils, des audios et quelques petits cadeaux à télécharger, avec l'envie de rendre certaines informations plus accessibles et de mettre des mots sur ce que vivent les familles.</p>
+                <p>On y trouve aussi ce que beaucoup de parents cherchent sans toujours le dire : un endroit où souffler un instant. Chez TribuSix, il n'y a pas de parent parfait, seulement des familles qui avancent à leur rythme.</p>
+
+                <h2>Merci pour ton temps</h2>
+                <p>Tester une application, c'est donner de son temps à un projet qui n'est pas le sien. Merci à Vinciane d'avoir pris celui de tester la version Android d'AstroCalcul. Si vous êtes parent et que sa démarche vous parle, je ne peux que vous encourager à aller voir son site.</p>
+            </div>
+
+            <div class="mt-10 glass-panel rounded-2xl p-6 md:p-8 text-center">
+                <img src="../assets/vinciane-hodiamont.jpg" alt="Vinciane Hodiamont" class="mx-auto mb-4 w-24 h-24 rounded-full object-cover shadow-lg">
+                <span class="text-xs font-extrabold tracking-widest text-cosmic-purple uppercase font-display">À découvrir</span>
+                <h3 class="text-xl font-display font-bold text-white mt-1">TribuSix, par Vinciane Hodiamont</h3>
+                <p class="text-gray-300 text-sm leading-relaxed mt-2 max-w-xl mx-auto">Livres, guides, outils et audios pour accompagner les familles, avec douceur.</p>
+                <a href="https://www.tribusix.be" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 mt-4 bg-white text-space-900 font-black text-sm px-6 py-3 rounded-full font-display hover:scale-105 transition-transform">Visiter TribuSix <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg></a>
+            </div>
+
+            <div class="mt-10 rounded-2xl p-6 md:p-8 text-center relative overflow-hidden border border-white/10 bg-gradient-to-r from-cosmic-pink/10 via-transparent to-cosmic-blue/10">
+                <h3 class="text-xl md:text-2xl font-display font-bold mb-3">🚀 Envie de rendre les maths ludiques ?</h3>
+                <p class="text-gray-300 text-sm max-w-xl mx-auto mb-5">AstroCalcul transforme le calcul mental en aventure spatiale, sans publicité ni collecte de données. Une belle façon d'intégrer les maths au quotidien, en s'amusant.</p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <a href="https://apps.apple.com/us/app/astrocalcul/id6760236661" data-umami-event="clic-app-store" target="_blank" rel="noopener noreferrer" class="bg-white text-space-900 font-black text-sm px-6 py-3 rounded-full font-display hover:scale-105 transition-transform">App Store</a>
+                    <a href="https://play.google.com/store/apps/details?id=com.JeremProd.AstroCalcul" data-umami-event="clic-google-play" target="_blank" rel="noopener noreferrer" class="bg-white text-space-900 font-black text-sm px-6 py-3 rounded-full font-display hover:scale-105 transition-transform">Google Play</a>
+                </div>
+            </div>
+        </article>
+
+        <div class="mt-8 text-center">
+            <a href="./index.html" class="text-cosmic-cyan hover:text-cosmic-pink font-display font-bold text-sm">← Tous les conseils & articles</a>
+        </div>
+    </main>
+
+    <footer class="border-t border-white/5 pt-10 pb-12 text-center space-y-4 max-w-5xl mx-auto px-6">
+        <p data-i18n="footer_desc" class="text-sm text-gray-400 max-w-md mx-auto">L'apprentissage ludique et sécurisé du calcul mental pour les jeunes explorateurs spatiaux.</p>
+        <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-gray-500">
+            <a href="../index.html" data-i18n="footer_home" class="hover:text-cosmic-cyan transition-colors">Accueil</a>
+            <span>•</span>
+            <a href="https://jejelefou23.github.io/astrocalcul-privacy/" target="_blank" rel="noopener noreferrer" data-i18n="footer_privacy" class="hover:text-cosmic-cyan transition-colors">Confidentialité</a>
+            <span>•</span>
+            <a href="mailto:contact.astrolabs.be@gmail.com" data-i18n="footer_contact" class="hover:text-cosmic-cyan transition-colors">Contact</a>
+        </div>
+        <div class="flex items-center justify-center pt-1">
+            <a href="https://www.facebook.com/AstroCalcul" target="_blank" rel="noopener noreferrer" aria-label="AstroCalcul sur Facebook" data-umami-event="clic-facebook" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/5 border border-white/10 text-gray-300 hover:text-white hover:bg-[#1877F2] hover:border-[#1877F2] transition-all duration-200"><svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        </div>
+        <p class="text-xs text-gray-600">&copy; 2026 AstroCalcul. <span data-i18n="footer_rights">Tous droits réservés.</span></p>
+    </footer>
+
+    <script>
+        const T = {
+            fr: { doc_title: "Merci à Vinciane Hodiamont (TribuSix), testeuse d'AstroCalcul sur Android | AstroCalcul" },
+            en: { doc_title: "Merci à Vinciane Hodiamont (TribuSix), testeuse d'AstroCalcul sur Android | AstroCalcul" },
+            nl: { doc_title: "Merci à Vinciane Hodiamont (TribuSix), testeuse d'AstroCalcul sur Android | AstroCalcul" }
+        };
+        const LANGS = ['fr','en','nl'];
+        let lang = localStorage.getItem('astrocalcul_lang') || 'fr';
+        function applyLang(l) {
+            lang = l; localStorage.setItem('astrocalcul_lang', l);
+            document.documentElement.lang = l;
+            document.querySelectorAll('[data-i18n]').forEach(e => { const k = e.getAttribute('data-i18n'); if (T[l] && T[l][k] != null) e.innerHTML = T[l][k]; });
+            document.querySelectorAll('[data-lang]').forEach(b => { b.style.display = (b.getAttribute('data-lang') === l) ? '' : 'none'; });
+            if (T[l].doc_title) document.title = T[l].doc_title;
+            LANGS.forEach(x => { const b = document.getElementById('lang-' + x); if (!b) return; b.className = (x === l) ? 'px-2.5 py-1 rounded-full transition-all bg-cosmic-cyan text-space-900 shadow font-display' : 'px-2.5 py-1 rounded-full text-gray-400 transition-all font-display'; });
+        }
+        function changeLanguage(l) { applyLang(l); }
+        const canvas = document.getElementById('stars-canvas');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; init(); }
+        function init() { stars = []; for (let i=0;i<100;i++){ stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*1.5+0.5,a:Math.random(),s:Math.random()*0.02+0.005,c:Math.random()>0.8?'#00F0FF':(Math.random()>0.8?'#FF2E93':'#FFFFFF')}); } }
+        function animate() { ctx.clearRect(0,0,canvas.width,canvas.height); stars.forEach(st=>{ st.a+=st.s; if(st.a>1||st.a<0)st.s=-st.s; ctx.save(); ctx.globalAlpha=Math.max(0.1,st.a); ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,Math.PI*2); ctx.fillStyle=st.c; ctx.fill(); ctx.restore(); }); requestAnimationFrame(animate); }
+        window.addEventListener('resize', resize);
+        window.addEventListener('load', () => {
+            resize(); animate();
+        });
+    </script>
+</body>
+</html>
