@@ -67,6 +67,23 @@ no_print: true
         .problem .idx { color: #A12EFF; font-size: 12px; margin-right: 4px; }
         .blank { display: inline-block; min-width: 34px; border-bottom: 2px solid #bbb; margin-left: 4px; }
         .answers-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px 16px; }
+        /* Divisions avec reste : lignes plus longues -> moins de colonnes */
+        .problems-grid.wide { grid-template-columns: repeat(2, 1fr); }
+        .answers-grid.wide { grid-template-columns: repeat(3, 1fr); }
+        .problem .rest-lbl { font-size: 13px; color: #555; margin-left: 6px; }
+        @media (max-width: 640px) { .problems-grid.wide { grid-template-columns: 1fr; } .answers-grid { grid-template-columns: repeat(2, 1fr); } .answers-grid.wide { grid-template-columns: 1fr; } }
+
+        /* Fractions : fraction empilée + figures à colorier */
+        .fr { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.15; font-weight:800; font-size:22px; margin:0 8px; }
+        .fr .n { padding:0 8px 1px; border-bottom:2px solid #111; }
+        .fr .d { padding:1px 8px 0; }
+        .problems-grid.frac { grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
+        .problems-grid.frac .problem { white-space: normal; display:flex; align-items:center; gap:10px; }
+        .answers-grid.frac { grid-template-columns: repeat(3, 1fr); gap: 14px 18px; }
+        .answers-grid.frac .problem { display:flex; align-items:center; gap:6px; white-space: normal; }
+        .answers-grid.frac .fr { font-size:16px; margin:0 4px; }
+        .sheet-instr { font-size:14px; color:#444; font-weight:700; margin:0 0 16px; }
+        @media (max-width: 640px) { .problems-grid.frac { grid-template-columns: 1fr; } .answers-grid.frac { grid-template-columns: repeat(2, 1fr); } }
 
         /* Impression : n'imprimer que la feuille */
         @media print {
@@ -102,19 +119,26 @@ no_print: true
         <!-- PANNEAU DE CONFIGURATION -->
         <div class="no-print glass-panel rounded-3xl p-6 md:p-8 space-y-8">
 
+            <!-- Type de fiche : Calculs (par défaut) ou Fractions -->
+            <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-white/5 border border-white/10" id="mode-container">
+                <button data-mode="calc" onclick="setMode('calc')" class="mode-btn py-2.5 rounded-xl text-sm font-display font-bold transition-all">🔢 <span data-i18n="tab_calc">Calculs</span></button>
+                <button data-mode="frac" onclick="setMode('frac')" class="mode-btn py-2.5 rounded-xl text-sm font-display font-bold transition-all">🍕 <span data-i18n="tab_frac">Fractions</span></button>
+            </div>
+
             <!-- Opérations -->
-            <div class="space-y-3">
+            <div class="space-y-3 calc-only">
                 <label data-i18n="lbl_ops" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">1. Opérations (mixez-les !)</label>
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="ops-container">
-                    <button data-op="add" onclick="toggleOp('add')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all bg-space-800 border-cosmic-green text-cosmic-green">+ <span data-i18n="op_add">Addition</span></button>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="ops-container">
+                    <button data-op="add" onclick="toggleOp('add')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all border-white/10 hover:border-white/25 text-gray-300">+ <span data-i18n="op_add">Addition</span></button>
                     <button data-op="sub" onclick="toggleOp('sub')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all border-white/10 hover:border-white/25 text-gray-300">− <span data-i18n="op_sub">Soustraction</span></button>
-                    <button data-op="mul" onclick="toggleOp('mul')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all bg-space-800 border-cosmic-cyan text-cosmic-cyan">× <span data-i18n="op_mul">Multiplication</span></button>
+                    <button data-op="mul" onclick="toggleOp('mul')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all border-white/10 hover:border-white/25 text-gray-300">× <span data-i18n="op_mul">Multiplication</span></button>
                     <button data-op="div" onclick="toggleOp('div')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all border-white/10 hover:border-white/25 text-gray-300">÷ <span data-i18n="op_div">Division</span></button>
+                    <button data-op="divr" onclick="toggleOp('divr')" class="op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all border-white/10 hover:border-white/25 text-gray-300">÷ <span data-i18n="op_divr">Division avec reste</span></button>
                 </div>
             </div>
 
             <!-- Tables -->
-            <div class="space-y-3">
+            <div class="space-y-3 calc-only">
                 <div class="flex items-center justify-between flex-wrap gap-2">
                     <label data-i18n="lbl_tables" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">2. Nombres à travailler</label>
                     <div class="flex gap-2">
@@ -122,8 +146,39 @@ no_print: true
                         <button onclick="selectAllTables(false)" data-i18n="btn_none" class="text-xs font-bold text-gray-500 hover:underline">Aucun</button>
                     </div>
                 </div>
+                <div class="space-y-2 pb-1">
+                    <span data-i18n="lbl_range" class="text-xs font-bold text-gray-400 font-display">Taille des nombres</span>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="range-container">
+                        <button data-range="10" onclick="setRange(10)" data-i18n="range_10" class="range-btn py-2 rounded-xl border text-sm font-display font-bold transition-all">Jusqu'à 10 (tables)</button>
+                        <button data-range="100" onclick="setRange(100)" data-i18n="range_100" class="range-btn py-2 rounded-xl border text-sm font-display font-bold transition-all">Jusqu'à 100</button>
+                        <button data-range="500" onclick="setRange(500)" data-i18n="range_500" class="range-btn py-2 rounded-xl border text-sm font-display font-bold transition-all">Jusqu'à 500</button>
+                        <button data-range="1000" onclick="setRange(1000)" data-i18n="range_1000" class="range-btn py-2 rounded-xl border text-sm font-display font-bold transition-all">Jusqu'à 1000</button>
+                    </div>
+                    <p id="range-hint" data-i18n="range_hint" class="text-xs text-gray-500 hidden">Au-delà de 10 : + et − utilisent des nombres tirés au hasard jusqu'à la limite ; × et ÷ utilisent les tables choisies, avec des résultats jusqu'à la limite.</p>
+                </div>
                 <p data-i18n="tables_hint" class="text-xs text-gray-500 -mt-1">Pour × et ÷ ce sont les tables ; pour + et − ce sont les nombres utilisés dans les calculs.</p>
                 <div class="grid grid-cols-6 sm:grid-cols-12 gap-2" id="tables-container"></div>
+            </div>
+
+            <!-- Fractions : colorier -->
+            <div class="space-y-3 frac-only" style="display:none;">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <label data-i18n="frac_lbl_den" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">1. Parts (dénominateurs)</label>
+                    <div class="flex gap-2">
+                        <button onclick="selectAllDens(true)" data-i18n="btn_all" class="text-xs font-bold text-cosmic-cyan hover:underline">Tout</button>
+                        <button onclick="selectAllDens(false)" data-i18n="btn_none" class="text-xs font-bold text-gray-500 hover:underline">Aucun</button>
+                    </div>
+                </div>
+                <p data-i18n="frac_hint" class="text-xs text-gray-500 -mt-1">L'enfant colorie la fraction indiquée dans une figure déjà découpée en parts égales.</p>
+                <div class="grid grid-cols-9 gap-2" id="dens-container"></div>
+                <div class="space-y-2 pt-2">
+                    <label data-i18n="frac_lbl_shape" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">2. Forme des figures</label>
+                    <select id="frac-shape" class="w-full py-2.5 px-3 rounded-xl bg-space-800 border border-white/10 text-white font-display font-bold text-sm focus:outline-none focus:border-cosmic-cyan cursor-pointer">
+                        <option value="mix" data-i18n="shape_mix">Mélangées</option>
+                        <option value="rect" data-i18n="shape_rect">Rectangles</option>
+                        <option value="disk" data-i18n="shape_disk">Disques</option>
+                    </select>
+                </div>
             </div>
 
             <!-- Options -->
@@ -156,7 +211,7 @@ no_print: true
         </div>
 
         <!-- APERÇU / FEUILLE IMPRIMABLE -->
-        <div class="sheet" id="sheet">
+        <div class="sheet" id="sheet" style="display:none;">
             <!-- En-tête de la feuille -->
             <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #eee; padding-bottom:16px; margin-bottom:20px;">
                 <div style="display:flex; align-items:center; gap:12px;">
@@ -177,6 +232,7 @@ no_print: true
             </div>
 
             <!-- Grille d'exercices -->
+            <p class="sheet-instr" id="sheet-instr" style="display:none;"></p>
             <div class="problems-grid" id="problems"></div>
 
             <!-- Pied de feuille : QR + message -->
@@ -250,7 +306,7 @@ no_print: true
                 pin_save:"Épingler sur Pinterest", 
                 page_badge:"Gratuit & sans inscription", page_title:"Fiches d'exercices à imprimer",
                 page_desc:"Choisissez vos opérations et vos tables, générez une fiche, et imprimez-la gratuitement. Additions, soustractions, multiplications, divisions — à mixer comme vous voulez.",
-                lbl_ops:"1. Opérations (mixez-les !)", op_add:"Addition", op_sub:"Soustraction", op_mul:"Multiplication", op_div:"Division",
+                tab_calc:"Calculs", tab_frac:"Fractions", frac_lbl_den:"1. Parts (dénominateurs)", frac_hint:"L'enfant colorie la fraction indiquée dans une figure déjà découpée en parts égales.", frac_lbl_shape:"2. Forme des figures", shape_mix:"Mélangées", shape_rect:"Rectangles", shape_disk:"Disques", frac_instr:"Colorie la fraction indiquée dans chaque figure.", msg_empty_frac:"Sélectionnez au moins un nombre de parts.", lbl_range:"Taille des nombres", range_10:"Jusqu'à 10 (tables)", range_100:"Jusqu'à 100", range_500:"Jusqu'à 500", range_1000:"Jusqu'à 1000", op_divr:"Division avec reste", rest_word:"reste", range_hint:"Au-delà de 10 : + et − utilisent des nombres tirés au hasard jusqu'à la limite ; × et ÷ utilisent les tables choisies, avec des résultats jusqu'à la limite.", lbl_ops:"1. Opérations (mixez-les !)", op_add:"Addition", op_sub:"Soustraction", op_mul:"Multiplication", op_div:"Division",
                 lbl_tables:"2. Nombres à travailler", tables_hint:"Pour × et ÷ ce sont les tables ; pour + et − ce sont les nombres utilisés dans les calculs.", btn_all:"Tout", btn_none:"Aucun",
                 lbl_count:"3. Nombre d'exercices", lbl_extra:"4. Options", ans_none:"Sans corrigé", ans_below:"Corrigé en dessous (à plier)", ans_page:"Corrigé sur une page séparée", fold_label:"pliez ici",
                 btn_generate:"🚀 Générer la fiche", btn_print:"🖨️ Imprimer", msg_empty:"Sélectionnez au moins une opération et une table.",
@@ -262,7 +318,7 @@ no_print: true
                 pin_save:"Save on Pinterest", 
                 page_badge:"Free & no sign-up", page_title:"Printable worksheets",
                 page_desc:"Choose your operations and tables, generate a worksheet, and print it for free. Additions, subtractions, multiplications, divisions — mix them however you like.",
-                lbl_ops:"1. Operations (mix them!)", op_add:"Addition", op_sub:"Subtraction", op_mul:"Multiplication", op_div:"Division",
+                tab_calc:"Calculations", tab_frac:"Fractions", frac_lbl_den:"1. Parts (denominators)", frac_hint:"The child colours in the fraction shown, in a shape already split into equal parts.", frac_lbl_shape:"2. Shape of the figures", shape_mix:"Mixed", shape_rect:"Rectangles", shape_disk:"Circles", frac_instr:"Colour in the fraction shown in each shape.", msg_empty_frac:"Select at least one number of parts.", lbl_range:"Number size", range_10:"Up to 10 (tables)", range_100:"Up to 100", range_500:"Up to 500", range_1000:"Up to 1000", op_divr:"Division with remainder", rest_word:"remainder", range_hint:"Above 10: + and − use random numbers up to the limit; × and ÷ use the selected tables, with results up to the limit.", lbl_ops:"1. Operations (mix them!)", op_add:"Addition", op_sub:"Subtraction", op_mul:"Multiplication", op_div:"Division",
                 lbl_tables:"2. Numbers to practise", tables_hint:"For × and ÷ these are the tables; for + and − these are the numbers used in the calculations.", btn_all:"All", btn_none:"None",
                 lbl_count:"3. Number of exercises", lbl_extra:"4. Options", ans_none:"No answer key", ans_below:"Answer key below (fold)", ans_page:"Answer key on a separate page", fold_label:"fold here",
                 btn_generate:"🚀 Generate worksheet", btn_print:"🖨️ Print", msg_empty:"Select at least one operation and one table.",
@@ -274,7 +330,7 @@ no_print: true
                 pin_save:"Opslaan op Pinterest", 
                 page_badge:"Gratis & zonder registratie", page_title:"Werkbladen om af te printen",
                 page_desc:"Kies je bewerkingen en tafels, genereer een werkblad en print het gratis. Optellen, aftrekken, vermenigvuldigen, delen — meng ze zoals je wilt.",
-                lbl_ops:"1. Bewerkingen (meng ze!)", op_add:"Optellen", op_sub:"Aftrekken", op_mul:"Vermenigvuldigen", op_div:"Delen",
+                tab_calc:"Berekeningen", tab_frac:"Breuken", frac_lbl_den:"1. Delen (noemers)", frac_hint:"Het kind kleurt de aangegeven breuk in een figuur die al in gelijke delen is verdeeld.", frac_lbl_shape:"2. Vorm van de figuren", shape_mix:"Gemengd", shape_rect:"Rechthoeken", shape_disk:"Cirkels", frac_instr:"Kleur de aangegeven breuk in elke figuur.", msg_empty_frac:"Kies minstens één aantal delen.", lbl_range:"Grootte van de getallen", range_10:"Tot 10 (tafels)", range_100:"Tot 100", range_500:"Tot 500", range_1000:"Tot 1000", op_divr:"Deling met rest", rest_word:"rest", range_hint:"Boven 10: + en − gebruiken willekeurige getallen tot de limiet; × en ÷ gebruiken de gekozen tafels, met uitkomsten tot de limiet.", lbl_ops:"1. Bewerkingen (meng ze!)", op_add:"Optellen", op_sub:"Aftrekken", op_mul:"Vermenigvuldigen", op_div:"Delen",
                 lbl_tables:"2. Getallen om te oefenen", tables_hint:"Voor × en ÷ zijn dit de tafels; voor + en − zijn dit de gebruikte getallen.", btn_all:"Alles", btn_none:"Geen",
                 lbl_count:"3. Aantal oefeningen", lbl_extra:"4. Opties", ans_none:"Zonder correctiesleutel", ans_below:"Correctiesleutel eronder (vouwen)", ans_page:"Correctiesleutel op aparte pagina", fold_label:"hier vouwen",
                 btn_generate:"🚀 Werkblad genereren", btn_print:"🖨️ Afdrukken", msg_empty:"Selecteer minstens één bewerking en één tafel.",
@@ -298,11 +354,13 @@ no_print: true
             document.getElementById('sheet-cta').textContent = T[l].sheet_cta;
             document.getElementById('answers-title').textContent = T[l].answers_title;
             const fl = document.getElementById('fold-label'); if (fl) fl.textContent = T[l].fold_label;
+            if (typeof renderSheet === 'function' && typeof currentProbs !== 'undefined' && currentProbs) renderSheet(false);
             LANGS.forEach(x => { const b = document.getElementById('lang-' + x); if (!b) return; b.className = (x === l) ? 'px-2.5 py-1 rounded-full transition-all bg-cosmic-cyan text-space-900 shadow font-display' : 'px-2.5 py-1 rounded-full text-gray-400 transition-all font-display'; });
         }
         function changeLanguage(l) { applyLang(l); }
         // ---------- État du générateur ----------
-        const state = { ops: new Set(['add','mul']), tables: new Set([2,3,4,5,10]), count: 20 };
+        const state = { ops: new Set(), tables: new Set([1,2,3,4,5,6,7,8,9,10]), count: 20, range: 10, mode: 'calc', fcount: 6, dens: new Set([2,3,4,5,6,7,8,9,10]) };
+        let currentProbs = null, currentKind = 'calc';   // dernière fiche générée (pour la ré-afficher si on change de langue)
 
         // Boutons tables 1..12
         const tablesContainer = document.getElementById('tables-container');
@@ -322,7 +380,7 @@ no_print: true
             });
         }
         function refreshOpBtns() {
-            const colors = { add:'cosmic-green', sub:'cosmic-pink', mul:'cosmic-cyan', div:'cosmic-purple' };
+            const colors = { add:'cosmic-green', sub:'cosmic-pink', mul:'cosmic-cyan', div:'cosmic-purple', divr:'cosmic-blue' };
             document.querySelectorAll('.op-btn').forEach(b => {
                 const op = b.dataset.op, on = state.ops.has(op), c = colors[op];
                 b.className = 'op-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all ' +
@@ -332,24 +390,141 @@ no_print: true
         function toggleOp(op){ state.ops.has(op) ? state.ops.delete(op) : state.ops.add(op); refreshOpBtns(); }
         function toggleTable(n){ state.tables.has(n) ? state.tables.delete(n) : state.tables.add(n); refreshTableBtns(); }
         function selectAllTables(all){ state.tables = new Set(all ? Array.from({length:10},(_,i)=>i+1) : []); refreshTableBtns(); }
-        function setCount(c){ state.count = c; }
+        function setCount(c){ if (state.mode === 'frac') state.fcount = c; else state.count = c; }
+
+        // ---------- Onglets Calculs / Fractions ----------
+        const denContainer = document.getElementById('dens-container');
+        for (let n = 2; n <= 10; n++) {
+            const b = document.createElement('button');
+            b.textContent = n; b.dataset.n = n; b.onclick = () => toggleDen(n);
+            denContainer.appendChild(b);
+        }
+        function refreshDenBtns() {
+            denContainer.querySelectorAll('button').forEach(b => {
+                const on = state.dens.has(parseInt(b.dataset.n));
+                b.className = 'py-2 rounded-lg border text-sm font-display font-bold transition-all ' +
+                    (on ? 'bg-space-800 border-cosmic-pink text-cosmic-pink' : 'border-white/10 hover:border-white/25 text-gray-400');
+            });
+        }
+        function toggleDen(n){ state.dens.has(n) ? state.dens.delete(n) : state.dens.add(n); refreshDenBtns(); }
+        function selectAllDens(all){ state.dens = new Set(all ? [2,3,4,5,6,7,8,9,10] : []); refreshDenBtns(); }
+        function setMode(m) {
+            state.mode = m;
+            document.querySelectorAll('.mode-btn').forEach(b => {
+                b.className = 'mode-btn py-2.5 rounded-xl text-sm font-display font-bold transition-all ' +
+                    (b.dataset.mode === m ? 'bg-space-800 text-cosmic-cyan shadow' : 'text-gray-400 hover:text-white');
+            });
+            document.querySelectorAll('.calc-only').forEach(e => e.style.display = (m === 'calc') ? '' : 'none');
+            document.querySelectorAll('.frac-only').forEach(e => e.style.display = (m === 'frac') ? '' : 'none');
+            // le nombre d'exercices propose d'autres valeurs pour les figures (plus grandes)
+            const sel = document.getElementById('count-select');
+            const vals = (m === 'frac') ? [4,6,8,12] : [5,10,15,20];
+            sel.innerHTML = vals.map(v => `<option value="${v}">${v}</option>`).join('');
+            sel.value = (m === 'frac') ? state.fcount : state.count;
+            document.getElementById('config-msg').classList.add('hidden');
+        }
+
+        // ---------- Figures de fractions (SVG) ----------
+        function fracHTML(n, d) { return `<span class="fr"><span class="n">${n}</span><span class="d">${d}</span></span>`; }
+        function shapeSVG(shape, n, d, colored, w) {
+            const fill = colored ? '#8fd9f5' : '#fff', stroke = '#222';
+            let inner = '', vb, h;
+            if (shape === 'rect') {
+                vb = '0 0 200 56'; const pw = 200 / d;
+                for (let i = 0; i < d; i++) inner += `<rect x="${(i*pw).toFixed(2)}" y="0" width="${pw.toFixed(2)}" height="56" fill="${i < n ? fill : '#fff'}" stroke="${stroke}" stroke-width="2"/>`;
+                h = w * 56 / 200;
+            } else {
+                vb = '0 0 100 100';
+                for (let i = 0; i < d; i++) {
+                    const a1 = -Math.PI/2 + i*2*Math.PI/d, a2 = -Math.PI/2 + (i+1)*2*Math.PI/d;
+                    const x1 = 50 + 46*Math.cos(a1), y1 = 50 + 46*Math.sin(a1), x2 = 50 + 46*Math.cos(a2), y2 = 50 + 46*Math.sin(a2);
+                    inner += `<path d="M50 50 L${x1.toFixed(2)} ${y1.toFixed(2)} A46 46 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${i < n ? fill : '#fff'}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/>`;
+                }
+                h = w;
+            }
+            return `<svg viewBox="${vb}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" style="flex:none">${inner}</svg>`;
+        }
+        function generateFrac(scroll) {
+            const msg = document.getElementById('config-msg');
+            if (state.dens.size === 0) { msg.textContent = T[lang].msg_empty_frac; msg.classList.remove('hidden'); return; }
+            msg.textContent = T[lang].msg_empty; msg.classList.add('hidden');
+            const mode = document.getElementById('frac-shape').value, items = [], seen = new Set();
+            let tries = 0;
+            while (items.length < state.fcount && tries++ < state.fcount * 60) {
+                const d = pick(Array.from(state.dens)), n = rand(1, d-1);
+                const shape = mode === 'mix' ? pick(['rect','disk']) : mode;
+                const key = `${n}/${d}/${shape}`;
+                if (seen.has(key)) continue;
+                seen.add(key); items.push({ n, d, shape });
+            }
+            currentProbs = items; currentKind = 'frac';
+            renderSheet(scroll);
+        }
+        // Taille des nombres : 10 (tables classiques), 100, 500 ou 1000
+        function refreshRangeBtns() {
+            document.querySelectorAll('.range-btn').forEach(b => {
+                const on = parseInt(b.dataset.range) === state.range;
+                b.className = 'range-btn py-2 rounded-xl border text-sm font-display font-bold transition-all ' +
+                    (on ? 'bg-space-800 border-cosmic-cyan text-cosmic-cyan' : 'border-white/10 hover:border-white/25 text-gray-300');
+            });
+            document.getElementById('range-hint').classList.toggle('hidden', state.range === 10);
+        }
+        function setRange(n){ state.range = n; refreshRangeBtns(); }
 
         function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
         function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
 
         function makeProblem() {
             const op = pick(Array.from(state.ops));
-            const base = pick(Array.from(state.tables));
-            const b = rand(1,10);
-            if (op === 'add')  return { text:`${base} + ${b}`, ans: base + b };
-            if (op === 'mul')  return { text:`${base} × ${b}`, ans: base * b };
-            if (op === 'sub')  return { text:`${base + b} − ${b}`, ans: base };      // résultat = base, jamais négatif
-            if (op === 'div')  return { text:`${base * b} ÷ ${b}`, ans: base };       // division entière propre
+            const N = state.range;
+            // ---- Niveau 10 : comportement d'origine (tables 1 à 10) ----
+            if (N === 10) {
+                const base = pick(Array.from(state.tables));
+                const b = rand(1,10);
+                if (op === 'add')  return { text:`${base} + ${b}`, ans: base + b };
+                if (op === 'mul')  return { text:`${base} × ${b}`, ans: base * b };
+                if (op === 'sub')  return { text:`${base + b} − ${b}`, ans: base };      // résultat = base, jamais négatif
+                if (op === 'div')  return { text:`${base * b} ÷ ${b}`, ans: base };       // division entière propre
+                if (op === 'divr') {                                                      // division avec reste : table = diviseur
+                    if (base < 2) return null;                                            // ÷ 1 n'a jamais de reste
+                    const q = rand(1,10), r = rand(1, base-1);
+                    return { text:`${base * q + r} ÷ ${base}`, ans: q, rest: r };
+                }
+            }
+            // ---- Niveaux 100 / 500 / 1000 ----
+            if (op === 'add') {                      // a + b ≤ N
+                const a = rand(11, N-11), b = rand(11, N-a);
+                return { text:`${a} + ${b}`, ans: a + b };
+            }
+            if (op === 'sub') {                      // a − b > 0
+                const a = rand(21, N), b = rand(11, a-10);
+                return { text:`${a} − ${b}`, ans: a - b };
+            }
+            // × ÷ ÷reste : la table choisie est le nombre « petit », le résultat reste ≤ N
+            const t = pick(Array.from(state.tables));
+            if (op === 'mul') {
+                const m = rand(2, Math.max(2, Math.floor(N / t)));
+                return Math.random() < 0.5 ? { text:`${t} × ${m}`, ans: t*m } : { text:`${m} × ${t}`, ans: t*m };
+            }
+            if (op === 'div') {
+                const q = rand(2, Math.max(2, Math.floor(N / t)));
+                return { text:`${t*q} ÷ ${t}`, ans: q };
+            }
+            if (op === 'divr') {
+                if (t < 2) return null;
+                const d = rand(t+1, N);
+                if (d % t === 0) return null;        // on veut un vrai reste
+                return { text:`${d} ÷ ${t}`, ans: Math.floor(d / t), rest: d % t };
+            }
+            return null;
         }
 
         function generate(scroll) {
+            if (state.mode === 'frac') return generateFrac(scroll);
             const msg = document.getElementById('config-msg');
-            if (state.ops.size === 0 || state.tables.size === 0) { msg.classList.remove('hidden'); return; }
+            // Les tables ne servent qu'au niveau 10 (toutes opérations) ou pour × ÷ aux niveaux supérieurs
+            const needsTables = state.range === 10 || state.ops.has('mul') || state.ops.has('div') || state.ops.has('divr');
+            if (state.ops.size === 0 || (needsTables && state.tables.size === 0)) { msg.classList.remove('hidden'); return; }
             msg.classList.add('hidden');
 
             const probs = [];
@@ -359,18 +534,37 @@ no_print: true
             while (probs.length < state.count && tries < maxTries) {
                 tries++;
                 const p = makeProblem();
-                if (seen.has(p.text)) continue;   // pas deux fois le même calcul
+                if (!p || seen.has(p.text)) continue;   // pas deux fois le même calcul
                 seen.add(p.text);
                 probs.push(p);
             }
 
+            currentProbs = probs; currentKind = 'calc';
+            renderSheet(scroll);
+        }
+
+        // Affiche la fiche à partir de currentProbs (appelé aussi quand on change de langue)
+        function renderSheet(scroll) {
+            const probs = currentProbs; if (!probs) return;
+            document.getElementById('sheet').style.display = '';
+            const isFrac = currentKind === 'frac';
+            const instr = document.getElementById('sheet-instr');
+            instr.style.display = isFrac ? '' : 'none'; instr.textContent = isFrac ? T[lang].frac_instr : '';
+            document.getElementById('problems').classList.toggle('frac', isFrac);
+            document.getElementById('answers').classList.toggle('frac', isFrac);
+            const restWord = T[lang].rest_word;
+            const hasRest = !isFrac && probs.some(p => p.rest != null);
             // Grille d'exercices
             const grid = document.getElementById('problems');
+            grid.classList.toggle('wide', hasRest);
             grid.innerHTML = '';
             probs.forEach((p, i) => {
                 const d = document.createElement('div');
                 d.className = 'problem';
-                d.innerHTML = `<span class="idx">${i+1}.</span> ${p.text} = <span class="blank"></span>`;
+                if (isFrac) d.innerHTML = `<span class="idx">${i+1}.</span> ${fracHTML(p.n, p.d)} ${shapeSVG(p.shape, p.n, p.d, false, p.shape === 'rect' ? 200 : 90)}`;
+                else d.innerHTML = p.rest != null
+                    ? `<span class="idx">${i+1}.</span> ${p.text} = <span class="blank"></span> <span class="rest-lbl">${restWord}</span> <span class="blank"></span>`
+                    : `<span class="idx">${i+1}.</span> ${p.text} = <span class="blank"></span>`;
                 grid.appendChild(d);
             });
 
@@ -378,13 +572,16 @@ no_print: true
             const ansSection = document.getElementById('answers-section');
             const ansGrid = document.getElementById('answers');
             const mode = document.getElementById('answers-mode').value;
+            ansGrid.classList.toggle('wide', hasRest);
             ansGrid.innerHTML = '';
             if (mode !== 'none') {
                 probs.forEach((p, i) => {
                     const d = document.createElement('div');
                     d.className = 'problem';
                     d.style.fontSize = '14px';
-                    d.innerHTML = `<span class="idx">${i+1}.</span> ${p.text} = <strong>${p.ans}</strong>`;
+                    if (isFrac) { d.innerHTML = `<span class="idx">${i+1}.</span> ${fracHTML(p.n, p.d)} ${shapeSVG(p.shape, p.n, p.d, true, p.shape === 'rect' ? 110 : 54)}`; ansGrid.appendChild(d); return; }
+                    const res = p.rest != null ? `${p.ans} ${restWord} ${p.rest}` : `${p.ans}`;
+                    d.innerHTML = `<span class="idx">${i+1}.</span> ${p.text} = <strong>${res}</strong>`;
                     ansGrid.appendChild(d);
                 });
                 // Page séparée -> saut de page + pas de trait. En dessous -> trait pointillé + pas de saut.
@@ -397,8 +594,6 @@ no_print: true
             // Défilement vers la fiche uniquement lors d'un clic sur "Générer"
             if (scroll) document.getElementById('sheet').scrollIntoView({ behavior:'smooth', block:'start' });
         }
-
-        // ---------- Étoiles ----------
         const canvas = document.getElementById('stars-canvas');
         const ctx = canvas.getContext('2d');
         let stars = [];
@@ -412,8 +607,8 @@ no_print: true
             const p = new URLSearchParams(location.search).get('lang');
             if (p && LANGS.includes(p)) lang = p;
             applyLang(lang);
-            refreshOpBtns(); refreshTableBtns();
-            generate();
+            refreshOpBtns(); refreshTableBtns(); refreshRangeBtns(); refreshDenBtns(); setMode('calc');
+            // Aucune opération cochée au départ : la fiche n'apparaît qu'au premier clic sur « Générer »
             resize(); animate();
         });
     </script>
