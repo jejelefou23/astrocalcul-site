@@ -77,13 +77,18 @@ no_print: true
         .fr { display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; line-height:1.15; font-weight:800; font-size:22px; margin:0 8px; }
         .fr .n { padding:0 8px 1px; border-bottom:2px solid #111; }
         .fr .d { padding:1px 8px 0; }
-        .problems-grid.frac { grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
-        .problems-grid.frac .problem { white-space: normal; display:flex; align-items:center; gap:10px; }
-        .answers-grid.frac { grid-template-columns: repeat(3, 1fr); gap: 14px 18px; }
-        .answers-grid.frac .problem { display:flex; align-items:center; gap:6px; white-space: normal; }
-        .answers-grid.frac .fr { font-size:16px; margin:0 4px; }
-        .sheet-instr { font-size:14px; color:#444; font-weight:700; margin:0 0 16px; }
-        @media (max-width: 640px) { .problems-grid.frac { grid-template-columns: 1fr; } .answers-grid.frac { grid-template-columns: repeat(2, 1fr); } }
+        .problems-grid.sections, .answers-grid.sections { display:block; }
+        .problems-grid.g-color { grid-template-columns: repeat(2, 1fr); gap: 22px 28px; }
+        .problems-grid.g-compare, .problems-grid.g-simplify { grid-template-columns: repeat(3, 1fr); gap: 20px 18px; }
+        .problems-grid .problem.fp, .answers-grid .problem.fp { display:flex; align-items:center; gap:8px; white-space: normal; }
+        .answers-grid.g-color, .answers-grid.g-compare, .answers-grid.g-simplify { grid-template-columns: repeat(3, 1fr); gap: 14px 18px; }
+        .answers-grid .fr { font-size:16px; margin:0 3px; }
+        .fbox { display:inline-block; width:34px; height:24px; border:2px solid #bbb; border-radius:4px; vertical-align:middle; }
+        .sbox { display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:2px solid #bbb; border-radius:6px; font-size:20px; font-weight:800; }
+        .answers-grid .sbox { width:26px; height:26px; font-size:16px; border-color:#888; }
+        .sec-block + .sec-block { margin-top: 26px; }
+        .sheet-instr { font-size:14px; color:#444; font-weight:700; margin:0 0 14px; }
+        @media (max-width: 640px) { .problems-grid.g-color { grid-template-columns: 1fr; } .problems-grid.g-compare, .problems-grid.g-simplify { grid-template-columns: repeat(2, 1fr); } .answers-grid.g-color, .answers-grid.g-compare, .answers-grid.g-simplify { grid-template-columns: repeat(2, 1fr); } }
 
         /* Impression : n'imprimer que la feuille */
         @media print {
@@ -160,9 +165,15 @@ no_print: true
                 <div class="grid grid-cols-6 sm:grid-cols-12 gap-2" id="tables-container"></div>
             </div>
 
-            <!-- Fractions : colorier -->
+            <!-- Fractions -->
             <div class="space-y-3 frac-only" style="display:none;">
-                <div class="flex items-center justify-between flex-wrap gap-2">
+                <label data-i18n="frac_lbl_type" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">1. Type d'exercices (mixez-les !)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="ftype-container">
+                    <button data-ft="color" onclick="toggleFType('color')" class="ftype-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all">🎨 <span data-i18n="ftype_color">Colorier</span></button>
+                    <button data-ft="compare" onclick="toggleFType('compare')" class="ftype-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all">⚖️ <span data-i18n="ftype_compare">Comparer</span></button>
+                    <button data-ft="simplify" onclick="toggleFType('simplify')" class="ftype-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all">✂️ <span data-i18n="ftype_simplify">Simplifier</span></button>
+                </div>
+                <div class="flex items-center justify-between flex-wrap gap-2 pt-2">
                     <label data-i18n="frac_lbl_den" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">1. Parts (dénominateurs)</label>
                     <div class="flex gap-2">
                         <button onclick="selectAllDens(true)" data-i18n="btn_all" class="text-xs font-bold text-cosmic-cyan hover:underline">Tout</button>
@@ -171,7 +182,7 @@ no_print: true
                 </div>
                 <p data-i18n="frac_hint" class="text-xs text-gray-500 -mt-1">L'enfant colorie la fraction indiquée dans une figure déjà découpée en parts égales.</p>
                 <div class="grid grid-cols-9 gap-2" id="dens-container"></div>
-                <div class="space-y-2 pt-2">
+                <div class="space-y-2 pt-2 color-only">
                     <label data-i18n="frac_lbl_shape" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">2. Forme des figures</label>
                     <select id="frac-shape" class="w-full py-2.5 px-3 rounded-xl bg-space-800 border border-white/10 text-white font-display font-bold text-sm focus:outline-none focus:border-cosmic-cyan cursor-pointer">
                         <option value="mix" data-i18n="shape_mix">Mélangées</option>
@@ -184,7 +195,7 @@ no_print: true
             <!-- Options -->
             <div class="grid sm:grid-cols-2 gap-6">
                 <div class="space-y-3">
-                    <label data-i18n="lbl_count" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">3. Nombre d'exercices</label>
+                    <label id="lbl-count" data-i18n="lbl_count" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">3. Nombre d'exercices</label>
                     <select id="count-select" onchange="setCount(parseInt(this.value))" class="w-full py-2.5 px-3 rounded-xl bg-space-800 border border-white/10 text-white font-display font-bold text-sm focus:outline-none focus:border-cosmic-cyan cursor-pointer">
                         <option value="5">5</option>
                         <option value="10">10</option>
@@ -193,7 +204,7 @@ no_print: true
                     </select>
                 </div>
                 <div class="space-y-3">
-                    <label data-i18n="lbl_extra" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">4. Options</label>
+                    <label id="lbl-extra" data-i18n="lbl_extra" class="text-xs font-extrabold tracking-widest text-gray-400 uppercase font-display">4. Options</label>
                     <select id="answers-mode" class="w-full py-2.5 px-3 rounded-xl bg-space-800 border border-white/10 text-white font-display font-bold text-sm focus:outline-none focus:border-cosmic-cyan cursor-pointer">
                         <option value="none" data-i18n="ans_none">Sans corrigé</option>
                         <option value="below" data-i18n="ans_below">Corrigé en dessous (à plier)</option>
@@ -232,7 +243,6 @@ no_print: true
             </div>
 
             <!-- Grille d'exercices -->
-            <p class="sheet-instr" id="sheet-instr" style="display:none;"></p>
             <div class="problems-grid" id="problems"></div>
 
             <!-- Pied de feuille : QR + message -->
@@ -306,7 +316,7 @@ no_print: true
                 pin_save:"Épingler sur Pinterest", 
                 page_badge:"Gratuit & sans inscription", page_title:"Fiches d'exercices à imprimer",
                 page_desc:"Choisissez vos opérations et vos tables, générez une fiche, et imprimez-la gratuitement. Additions, soustractions, multiplications, divisions — à mixer comme vous voulez.",
-                tab_calc:"Calculs", tab_frac:"Fractions", frac_lbl_den:"1. Parts (dénominateurs)", frac_hint:"L'enfant colorie la fraction indiquée dans une figure déjà découpée en parts égales.", frac_lbl_shape:"2. Forme des figures", shape_mix:"Mélangées", shape_rect:"Rectangles", shape_disk:"Disques", frac_instr:"Colorie la fraction indiquée dans chaque figure.", msg_empty_frac:"Sélectionnez au moins un nombre de parts.", lbl_range:"Taille des nombres", range_10:"Jusqu'à 10 (tables)", range_100:"Jusqu'à 100", range_500:"Jusqu'à 500", range_1000:"Jusqu'à 1000", op_divr:"Division avec reste", rest_word:"reste", range_hint:"Au-delà de 10 : + et − utilisent des nombres tirés au hasard jusqu'à la limite ; × et ÷ utilisent les tables choisies, avec des résultats jusqu'à la limite.", lbl_ops:"1. Opérations (mixez-les !)", op_add:"Addition", op_sub:"Soustraction", op_mul:"Multiplication", op_div:"Division",
+                frac_lbl_type:"1. Type d'exercices (mixez-les !)", ftype_color:"Colorier", ftype_compare:"Comparer", ftype_simplify:"Simplifier", frac_lbl_den:"2. Parts (dénominateurs)", frac_lbl_shape:"3. Forme des figures (colorier)", frac_hint:"Colorier et Comparer utilisent les parts cochées. Simplifier utilise aussi les parts cochées (il faut un nombre non premier : 4, 6, 8, 9 ou 10).", msg_simplify_dens:"Pour Simplifier, coche au moins 4, 6, 8, 9 ou 10 parts.", lbl_count_f:"4. Nombre d'exercices", lbl_extra_f:"5. Options", frac_instr_color:"Colorie la fraction indiquée dans chaque figure.", frac_instr_compare:"Compare les fractions avec &lt;, &gt; ou =.", frac_instr_simplify:"Simplifie chaque fraction (écris la fraction irréductible).", msg_empty_ftype:"Sélectionnez au moins un type d'exercice.", tab_calc:"Calculs", tab_frac:"Fractions", shape_mix:"Mélangées", shape_rect:"Rectangles", shape_disk:"Disques", msg_empty_frac:"Sélectionnez au moins un nombre de parts.", lbl_range:"Taille des nombres", range_10:"Jusqu'à 10 (tables)", range_100:"Jusqu'à 100", range_500:"Jusqu'à 500", range_1000:"Jusqu'à 1000", op_divr:"Division avec reste", rest_word:"reste", range_hint:"Au-delà de 10 : + et − utilisent des nombres tirés au hasard jusqu'à la limite ; × et ÷ utilisent les tables choisies, avec des résultats jusqu'à la limite.", lbl_ops:"1. Opérations (mixez-les !)", op_add:"Addition", op_sub:"Soustraction", op_mul:"Multiplication", op_div:"Division",
                 lbl_tables:"2. Nombres à travailler", tables_hint:"Pour × et ÷ ce sont les tables ; pour + et − ce sont les nombres utilisés dans les calculs.", btn_all:"Tout", btn_none:"Aucun",
                 lbl_count:"3. Nombre d'exercices", lbl_extra:"4. Options", ans_none:"Sans corrigé", ans_below:"Corrigé en dessous (à plier)", ans_page:"Corrigé sur une page séparée", fold_label:"pliez ici",
                 btn_generate:"🚀 Générer la fiche", btn_print:"🖨️ Imprimer", msg_empty:"Sélectionnez au moins une opération et une table.",
@@ -318,7 +328,7 @@ no_print: true
                 pin_save:"Save on Pinterest", 
                 page_badge:"Free & no sign-up", page_title:"Printable worksheets",
                 page_desc:"Choose your operations and tables, generate a worksheet, and print it for free. Additions, subtractions, multiplications, divisions — mix them however you like.",
-                tab_calc:"Calculations", tab_frac:"Fractions", frac_lbl_den:"1. Parts (denominators)", frac_hint:"The child colours in the fraction shown, in a shape already split into equal parts.", frac_lbl_shape:"2. Shape of the figures", shape_mix:"Mixed", shape_rect:"Rectangles", shape_disk:"Circles", frac_instr:"Colour in the fraction shown in each shape.", msg_empty_frac:"Select at least one number of parts.", lbl_range:"Number size", range_10:"Up to 10 (tables)", range_100:"Up to 100", range_500:"Up to 500", range_1000:"Up to 1000", op_divr:"Division with remainder", rest_word:"remainder", range_hint:"Above 10: + and − use random numbers up to the limit; × and ÷ use the selected tables, with results up to the limit.", lbl_ops:"1. Operations (mix them!)", op_add:"Addition", op_sub:"Subtraction", op_mul:"Multiplication", op_div:"Division",
+                frac_lbl_type:"1. Exercise type (mix them!)", ftype_color:"Colour in", ftype_compare:"Compare", ftype_simplify:"Simplify", frac_lbl_den:"2. Parts (denominators)", frac_lbl_shape:"3. Shape of the figures (colour in)", frac_hint:"Colour in and Compare use the selected parts. Simplify also uses the selected parts (it needs a non-prime number: 4, 6, 8, 9 or 10).", msg_simplify_dens:"For Simplify, select at least 4, 6, 8, 9 or 10 parts.", lbl_count_f:"4. Number of exercises", lbl_extra_f:"5. Options", frac_instr_color:"Colour in the fraction shown in each shape.", frac_instr_compare:"Compare the fractions using &lt;, &gt; or =.", frac_instr_simplify:"Simplify each fraction (write it in its simplest form).", msg_empty_ftype:"Select at least one exercise type.", tab_calc:"Calculations", tab_frac:"Fractions", shape_mix:"Mixed", shape_rect:"Rectangles", shape_disk:"Circles", msg_empty_frac:"Select at least one number of parts.", lbl_range:"Number size", range_10:"Up to 10 (tables)", range_100:"Up to 100", range_500:"Up to 500", range_1000:"Up to 1000", op_divr:"Division with remainder", rest_word:"remainder", range_hint:"Above 10: + and − use random numbers up to the limit; × and ÷ use the selected tables, with results up to the limit.", lbl_ops:"1. Operations (mix them!)", op_add:"Addition", op_sub:"Subtraction", op_mul:"Multiplication", op_div:"Division",
                 lbl_tables:"2. Numbers to practise", tables_hint:"For × and ÷ these are the tables; for + and − these are the numbers used in the calculations.", btn_all:"All", btn_none:"None",
                 lbl_count:"3. Number of exercises", lbl_extra:"4. Options", ans_none:"No answer key", ans_below:"Answer key below (fold)", ans_page:"Answer key on a separate page", fold_label:"fold here",
                 btn_generate:"🚀 Generate worksheet", btn_print:"🖨️ Print", msg_empty:"Select at least one operation and one table.",
@@ -330,7 +340,7 @@ no_print: true
                 pin_save:"Opslaan op Pinterest", 
                 page_badge:"Gratis & zonder registratie", page_title:"Werkbladen om af te printen",
                 page_desc:"Kies je bewerkingen en tafels, genereer een werkblad en print het gratis. Optellen, aftrekken, vermenigvuldigen, delen — meng ze zoals je wilt.",
-                tab_calc:"Berekeningen", tab_frac:"Breuken", frac_lbl_den:"1. Delen (noemers)", frac_hint:"Het kind kleurt de aangegeven breuk in een figuur die al in gelijke delen is verdeeld.", frac_lbl_shape:"2. Vorm van de figuren", shape_mix:"Gemengd", shape_rect:"Rechthoeken", shape_disk:"Cirkels", frac_instr:"Kleur de aangegeven breuk in elke figuur.", msg_empty_frac:"Kies minstens één aantal delen.", lbl_range:"Grootte van de getallen", range_10:"Tot 10 (tafels)", range_100:"Tot 100", range_500:"Tot 500", range_1000:"Tot 1000", op_divr:"Deling met rest", rest_word:"rest", range_hint:"Boven 10: + en − gebruiken willekeurige getallen tot de limiet; × en ÷ gebruiken de gekozen tafels, met uitkomsten tot de limiet.", lbl_ops:"1. Bewerkingen (meng ze!)", op_add:"Optellen", op_sub:"Aftrekken", op_mul:"Vermenigvuldigen", op_div:"Delen",
+                frac_lbl_type:"1. Soort oefening (meng ze!)", ftype_color:"Inkleuren", ftype_compare:"Vergelijken", ftype_simplify:"Vereenvoudigen", frac_lbl_den:"2. Delen (noemers)", frac_lbl_shape:"3. Vorm van de figuren (inkleuren)", frac_hint:"Inkleuren en Vergelijken gebruiken de gekozen delen. Vereenvoudigen gebruikt ook de gekozen delen (kies een niet-priemgetal: 4, 6, 8, 9 of 10).", msg_simplify_dens:"Kies voor Vereenvoudigen minstens 4, 6, 8, 9 of 10 delen.", lbl_count_f:"4. Aantal oefeningen", lbl_extra_f:"5. Opties", frac_instr_color:"Kleur de aangegeven breuk in elke figuur.", frac_instr_compare:"Vergelijk de breuken met &lt;, &gt; of =.", frac_instr_simplify:"Vereenvoudig elke breuk (schrijf de eenvoudigste vorm).", msg_empty_ftype:"Kies minstens één soort oefening.", tab_calc:"Berekeningen", tab_frac:"Breuken", shape_mix:"Gemengd", shape_rect:"Rechthoeken", shape_disk:"Cirkels", msg_empty_frac:"Kies minstens één aantal delen.", lbl_range:"Grootte van de getallen", range_10:"Tot 10 (tafels)", range_100:"Tot 100", range_500:"Tot 500", range_1000:"Tot 1000", op_divr:"Deling met rest", rest_word:"rest", range_hint:"Boven 10: + en − gebruiken willekeurige getallen tot de limiet; × en ÷ gebruiken de gekozen tafels, met uitkomsten tot de limiet.", lbl_ops:"1. Bewerkingen (meng ze!)", op_add:"Optellen", op_sub:"Aftrekken", op_mul:"Vermenigvuldigen", op_div:"Delen",
                 lbl_tables:"2. Getallen om te oefenen", tables_hint:"Voor × en ÷ zijn dit de tafels; voor + en − zijn dit de gebruikte getallen.", btn_all:"Alles", btn_none:"Geen",
                 lbl_count:"3. Aantal oefeningen", lbl_extra:"4. Opties", ans_none:"Zonder correctiesleutel", ans_below:"Correctiesleutel eronder (vouwen)", ans_page:"Correctiesleutel op aparte pagina", fold_label:"hier vouwen",
                 btn_generate:"🚀 Werkblad genereren", btn_print:"🖨️ Afdrukken", msg_empty:"Selecteer minstens één bewerking en één tafel.",
@@ -359,7 +369,7 @@ no_print: true
         }
         function changeLanguage(l) { applyLang(l); }
         // ---------- État du générateur ----------
-        const state = { ops: new Set(), tables: new Set([1,2,3,4,5,6,7,8,9,10]), count: 20, range: 10, mode: 'calc', fcount: 6, dens: new Set([2,3,4,5,6,7,8,9,10]) };
+        const state = { ops: new Set(), tables: new Set([1,2,3,4,5,6,7,8,9,10]), count: 20, range: 10, mode: 'calc', fcount: 6, ftypes: new Set(['color']), dens: new Set([2,3,4,5,6,7,8,9,10]) };
         let currentProbs = null, currentKind = 'calc';   // dernière fiche générée (pour la ré-afficher si on change de langue)
 
         // Boutons tables 1..12
@@ -407,6 +417,16 @@ no_print: true
             });
         }
         function toggleDen(n){ state.dens.has(n) ? state.dens.delete(n) : state.dens.add(n); refreshDenBtns(); }
+        function refreshFTypeBtns() {
+            const colors = { color:'cosmic-pink', compare:'cosmic-green', simplify:'cosmic-cyan' };
+            document.querySelectorAll('.ftype-btn').forEach(b => {
+                const t = b.dataset.ft, on = state.ftypes.has(t), c = colors[t];
+                b.className = 'ftype-btn py-3 rounded-2xl border text-sm font-display font-bold transition-all ' +
+                    (on ? `bg-space-800 border-${c} text-${c}` : 'border-white/10 hover:border-white/25 text-gray-300');
+            });
+            document.querySelectorAll('.color-only').forEach(e => e.style.display = state.ftypes.has('color') ? '' : 'none');
+        }
+        function toggleFType(t){ state.ftypes.has(t) ? state.ftypes.delete(t) : state.ftypes.add(t); refreshFTypeBtns(); }
         function selectAllDens(all){ state.dens = new Set(all ? [2,3,4,5,6,7,8,9,10] : []); refreshDenBtns(); }
         function setMode(m) {
             state.mode = m;
@@ -422,6 +442,11 @@ no_print: true
             sel.innerHTML = vals.map(v => `<option value="${v}">${v}</option>`).join('');
             sel.value = (m === 'frac') ? state.fcount : state.count;
             document.getElementById('config-msg').classList.add('hidden');
+            // numérotation : en mode fractions, il y a une étape de plus avant « Nombre d'exercices »
+            const lc = document.getElementById('lbl-count'), le = document.getElementById('lbl-extra');
+            lc.setAttribute('data-i18n', m === 'frac' ? 'lbl_count_f' : 'lbl_count'); le.setAttribute('data-i18n', m === 'frac' ? 'lbl_extra_f' : 'lbl_extra');
+            lc.innerHTML = T[lang][lc.getAttribute('data-i18n')]; le.innerHTML = T[lang][le.getAttribute('data-i18n')];
+            if (m === 'frac') refreshFTypeBtns();
         }
 
         // ---------- Figures de fractions (SVG) ----------
@@ -444,22 +469,73 @@ no_print: true
             }
             return `<svg viewBox="${vb}" width="${w}" height="${h}" xmlns="http://www.w3.org/2000/svg" style="flex:none">${inner}</svg>`;
         }
-        function generateFrac(scroll) {
-            const msg = document.getElementById('config-msg');
-            if (state.dens.size === 0) { msg.textContent = T[lang].msg_empty_frac; msg.classList.remove('hidden'); return; }
-            msg.textContent = T[lang].msg_empty; msg.classList.add('hidden');
+        function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+        function genColor(count) {
             const mode = document.getElementById('frac-shape').value, items = [], seen = new Set();
             let tries = 0;
-            while (items.length < state.fcount && tries++ < state.fcount * 60) {
+            while (items.length < count && tries++ < count * 60) {
                 const d = pick(Array.from(state.dens)), n = rand(1, d-1);
                 const shape = mode === 'mix' ? pick(['rect','disk']) : mode;
                 const key = `${n}/${d}/${shape}`;
                 if (seen.has(key)) continue;
-                seen.add(key); items.push({ n, d, shape });
+                seen.add(key); items.push({ t:'color', n, d, shape });
             }
+            return items;
+        }
+        // Comparer : n1/d1 ? n2/d2 (dénominateurs pris dans la sélection, parfois identiques) ; symbole par produit en croix
+        function genCompare(count) {
+            const dens = Array.from(state.dens), items = [], seen = new Set();
+            let tries = 0;
+            while (items.length < count && tries++ < count * 80) {
+                const d1 = pick(dens), d2 = (Math.random() < 0.4) ? d1 : pick(dens);
+                const n1 = rand(1, d1-1), n2 = rand(1, d2-1);
+                if (n1 === n2 && d1 === d2) continue;
+                const key1 = `${n1}/${d1}|${n2}/${d2}`, key2 = `${n2}/${d2}|${n1}/${d1}`;
+                if (seen.has(key1) || seen.has(key2)) continue;
+                seen.add(key1);
+                const l = n1 * d2, rgt = n2 * d1;
+                items.push({ t:'compare', n1, d1, n2, d2, sym: l < rgt ? '&lt;' : (l > rgt ? '&gt;' : '=') });
+            }
+            return items;
+        }
+        // Simplifier : fraction p/q irréductible multipliée par k ; dénominateur ≤ 24
+        // Simplifier : uniquement des fractions dont le dénominateur fait partie des parts cochées
+        function simplifyPool() {
+            const pool = [];
+            state.dens.forEach(d => { for (let n = 2; n < d; n++) if (gcd(n, d) > 1) pool.push({ n, d }); });
+            return pool;
+        }
+        function genSimplify(count) {
+            const pool = simplifyPool(), items = [];
+            if (!pool.length) return items;
+            // on évite les doublons tant que le pool le permet
+            let bag = [];
+            while (items.length < count) {
+                if (!bag.length) bag = pool.slice().sort(() => Math.random() - 0.5);
+                const f = bag.pop(), g = gcd(f.n, f.d);
+                items.push({ t:'simplify', n: f.n, d: f.d, pn: f.n / g, pd: f.d / g });
+            }
+            return items;
+        }
+        function generateFrac(scroll) {
+            const msg = document.getElementById('config-msg');
+            const needDens = true;
+            if (state.ftypes.size === 0) { msg.textContent = T[lang].msg_empty_ftype; msg.classList.remove('hidden'); return; }
+            if (needDens && state.dens.size === 0) { msg.textContent = T[lang].msg_empty_frac; msg.classList.remove('hidden'); return; }
+            if (state.ftypes.has('simplify') && simplifyPool().length === 0) { msg.textContent = T[lang].msg_simplify_dens; msg.classList.remove('hidden'); return; }
+            msg.textContent = T[lang].msg_empty; msg.classList.add('hidden');
+            // le total est réparti entre les types cochés (le reste va aux premiers)
+            const types = ['color','compare','simplify'].filter(t => state.ftypes.has(t));
+            const base = Math.floor(state.fcount / types.length), extra = state.fcount % types.length;
+            let items = [];
+            types.forEach((t, i) => {
+                const c = base + (i < extra ? 1 : 0);
+                if (c > 0) items = items.concat(t === 'color' ? genColor(c) : (t === 'compare' ? genCompare(c) : genSimplify(c)));
+            });
             currentProbs = items; currentKind = 'frac';
             renderSheet(scroll);
         }
+
         // Taille des nombres : 10 (tables classiques), 100, 500 ou 1000
         function refreshRangeBtns() {
             document.querySelectorAll('.range-btn').forEach(b => {
@@ -543,17 +619,49 @@ no_print: true
             renderSheet(scroll);
         }
 
+        // Fiche de fractions : un bloc par type d'exercice (consigne + grille), puis le corrigé
+        function renderFracSheet() {
+            const L = T[lang], items = currentProbs, mode = document.getElementById('answers-mode').value;
+            const instr = { color: L.frac_instr_color, compare: L.frac_instr_compare, simplify: L.frac_instr_simplify };
+            const blank = '<span class="fr"><span class="n"><span class="fbox"></span></span><span class="d"><span class="fbox"></span></span></span>';
+            const rowQ = (p) => p.t === 'color'
+                ? `${fracHTML(p.n, p.d)} ${shapeSVG(p.shape, p.n, p.d, false, p.shape === 'rect' ? 200 : 90)}`
+                : (p.t === 'compare' ? `${fracHTML(p.n1, p.d1)} <span class="sbox"></span> ${fracHTML(p.n2, p.d2)}`
+                                     : `${fracHTML(p.n, p.d)} = ${blank}`);
+            const rowA = (p) => p.t === 'color'
+                ? `${fracHTML(p.n, p.d)} ${shapeSVG(p.shape, p.n, p.d, true, p.shape === 'rect' ? 110 : 54)}`
+                : (p.t === 'compare' ? `${fracHTML(p.n1, p.d1)} <span class="sbox">${p.sym}</span> ${fracHTML(p.n2, p.d2)}`
+                                     : `${fracHTML(p.n, p.d)} = ${fracHTML(p.pn, p.pd)}`);
+            const build = (fn, gridCls) => {
+                let html = '', idx = 0;
+                ['color','compare','simplify'].forEach(t => {
+                    const group = items.filter(p => p.t === t); if (!group.length) return;
+                    html += `<div class="sec-block"><p class="sheet-instr">${instr[t]}</p><div class="${gridCls} g-${t}">` +
+                        group.map(p => `<div class="problem fp"><span class="idx">${++idx}.</span> ${fn(p)}</div>`).join('') + `</div></div>`;
+                });
+                return html;
+            };
+            document.getElementById('problems').innerHTML = build(rowQ, 'problems-grid');
+            const ansSection = document.getElementById('answers-section');
+            if (mode !== 'none') {
+                document.getElementById('answers').innerHTML = build(rowA, 'answers-grid');
+                document.getElementById('answers-pagebreak').style.display = (mode === 'page') ? 'block' : 'none';
+                document.getElementById('fold-line').style.display = (mode === 'below') ? 'flex' : 'none';
+                ansSection.style.display = 'block';
+            } else { ansSection.style.display = 'none'; }
+        }
+
         // Affiche la fiche à partir de currentProbs (appelé aussi quand on change de langue)
         function renderSheet(scroll) {
             const probs = currentProbs; if (!probs) return;
             document.getElementById('sheet').style.display = '';
             const isFrac = currentKind === 'frac';
-            const instr = document.getElementById('sheet-instr');
-            instr.style.display = isFrac ? '' : 'none'; instr.textContent = isFrac ? T[lang].frac_instr : '';
-            document.getElementById('problems').classList.toggle('frac', isFrac);
-            document.getElementById('answers').classList.toggle('frac', isFrac);
+            document.getElementById('problems').classList.toggle('sections', isFrac);
+            document.getElementById('answers').classList.toggle('sections', isFrac);
+            if (isFrac) { renderFracSheet(); if (scroll) document.getElementById('sheet').scrollIntoView({ behavior:'smooth', block:'start' }); return; }
+            document.getElementById('problems').classList.remove('g-color','g-compare','g-simplify');
             const restWord = T[lang].rest_word;
-            const hasRest = !isFrac && probs.some(p => p.rest != null);
+            const hasRest = probs.some(p => p.rest != null);
             // Grille d'exercices
             const grid = document.getElementById('problems');
             grid.classList.toggle('wide', hasRest);
@@ -561,8 +669,7 @@ no_print: true
             probs.forEach((p, i) => {
                 const d = document.createElement('div');
                 d.className = 'problem';
-                if (isFrac) d.innerHTML = `<span class="idx">${i+1}.</span> ${fracHTML(p.n, p.d)} ${shapeSVG(p.shape, p.n, p.d, false, p.shape === 'rect' ? 200 : 90)}`;
-                else d.innerHTML = p.rest != null
+                d.innerHTML = p.rest != null
                     ? `<span class="idx">${i+1}.</span> ${p.text} = <span class="blank"></span> <span class="rest-lbl">${restWord}</span> <span class="blank"></span>`
                     : `<span class="idx">${i+1}.</span> ${p.text} = <span class="blank"></span>`;
                 grid.appendChild(d);
@@ -579,7 +686,6 @@ no_print: true
                     const d = document.createElement('div');
                     d.className = 'problem';
                     d.style.fontSize = '14px';
-                    if (isFrac) { d.innerHTML = `<span class="idx">${i+1}.</span> ${fracHTML(p.n, p.d)} ${shapeSVG(p.shape, p.n, p.d, true, p.shape === 'rect' ? 110 : 54)}`; ansGrid.appendChild(d); return; }
                     const res = p.rest != null ? `${p.ans} ${restWord} ${p.rest}` : `${p.ans}`;
                     d.innerHTML = `<span class="idx">${i+1}.</span> ${p.text} = <strong>${res}</strong>`;
                     ansGrid.appendChild(d);
@@ -607,7 +713,7 @@ no_print: true
             const p = new URLSearchParams(location.search).get('lang');
             if (p && LANGS.includes(p)) lang = p;
             applyLang(lang);
-            refreshOpBtns(); refreshTableBtns(); refreshRangeBtns(); refreshDenBtns(); setMode('calc');
+            refreshOpBtns(); refreshTableBtns(); refreshRangeBtns(); refreshDenBtns(); refreshFTypeBtns(); setMode('calc');
             // Aucune opération cochée au départ : la fiche n'apparaît qu'au premier clic sur « Générer »
             resize(); animate();
         });
