@@ -78,7 +78,7 @@ section: "app"
         .article-body strong { color: #fff; }
         .article-body a { color: #00F0FF; text-decoration: underline; text-underline-offset: 3px; }
         .shots { display:flex; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:.5rem; }
-        .shots img { height: 18rem; width:auto; flex:none; border-radius:1.25rem; scroll-snap-align:start; border:1px solid rgba(255,255,255,.1); }
+        .shots img { height: 24rem; width:auto; flex:none; border-radius:1.25rem; scroll-snap-align:start; border:3px solid rgba(255,255,255,.1); box-shadow:0 10px 30px rgba(0,0,0,.4); }
     </style>
     <!-- Umami Analytics (sans cookie, sans donnee personnelle) -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="89600733-b04f-492a-99ce-688a591b4dfc"></script>
@@ -91,19 +91,24 @@ section: "app"
 
     {% include header.html %}
 
-    <main class="max-w-3xl mx-auto px-6 md:px-8 py-12">
-        <article class="glass-panel rounded-3xl p-6 md:p-10">
-            <span data-i18n="kicker" class="text-xs font-extrabold tracking-widest text-cosmic-pink uppercase font-display">Application de calcul mental</span>
-            <h1 data-i18n="h1" class="text-3xl md:text-4xl font-display font-bold leading-tight mt-3 mb-5">Application de calcul mental pour enfants dès 6 ans</h1>
+    <main class="max-w-5xl mx-auto px-6 md:px-8 py-12">
+        <section class="grid lg:grid-cols-2 gap-10 items-center mb-16">
+            <div>
+                <span data-i18n="kicker" class="text-xs font-extrabold tracking-widest text-cosmic-pink uppercase font-display">Application de calcul mental</span>
+                <h1 data-i18n="h1" class="text-4xl md:text-5xl font-display font-bold leading-tight mt-3 mb-5">Application de calcul mental pour enfants dès 6 ans</h1>
+                <p data-lang="fr" class="text-gray-300 text-base md:text-lg leading-relaxed mb-6">AstroCalcul n'est pas qu'un jeu : c'est une vraie application éducative, présentée comme une aventure spatiale. Robi, le professeur, explique tous les calculs. L'enfant s'entraîne aux additions, soustractions, tables de multiplication et divisions, progresse à son rythme et gagne des récompenses en explorant la galaxie. Sans publicité, sans abonnement, conçue par un papa développeur.</p>
+<p data-lang="en" lang="en" data-nosnippet style="display:none" class="text-gray-300 text-base md:text-lg leading-relaxed mb-6">AstroCalcul is not just a game: it is a real educational app, presented as a space adventure. Robi, the teacher, explains every calculation. Children practice addition, subtraction, multiplication tables and division, progress at their own pace and earn rewards while exploring the galaxy. No ads, no subscription, built by a developer dad.</p>
+<p data-lang="nl" lang="nl" data-nosnippet style="display:none" class="text-gray-300 text-base md:text-lg leading-relaxed mb-6">AstroCalcul is niet zomaar een spel: het is een echte educatieve app, verpakt als ruimte-avontuur. Robi, de leraar, legt alle berekeningen uit. Uw kind oefent optellen, aftrekken, tafels van vermenigvuldiging en delen, gaat vooruit in eigen tempo en verdient beloningen terwijl het de melkweg verkent. Zonder reclame, zonder abonnement, gemaakt door een developer-papa.</p>
 
-            <div class="flex flex-wrap gap-2 mb-5 text-xs font-bold font-display">
+                <div class="flex flex-wrap gap-2 mb-5 text-xs font-bold font-display">
                 <span data-i18n="b0" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cosmic-cyan">Dès 6 ans</span>
                 <span data-i18n="b1" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cosmic-cyan">Sans publicité</span>
                 <span data-i18n="b2" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cosmic-cyan">Sans abonnement</span>
                 <span data-i18n="b3" class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-cosmic-cyan">iOS et Android</span>
             </div>
 
-            <div class="flex flex-col sm:flex-row items-center sm:justify-start gap-4 mb-8">
+            
+                <div class="flex flex-col sm:flex-row items-center sm:justify-start gap-4 mb-8">
                 <a href="https://apps.apple.com/us/app/astrocalcul/id6760236661" data-umami-event="clic-app-store" target="_blank" rel="noopener noreferrer" class="w-48 h-14 bg-black border border-white/15 rounded-xl flex items-center justify-center px-4 hover:border-cosmic-cyan/50 hover:bg-space-800 transition-all duration-300 shadow-md">
                         <svg class="w-7 h-7 text-white mr-3" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                             <path d="M18.71 19.5C17.88 20.74 17 21.95 15.66 21.97C14.32 22 13.89 21.18 12.37 21.18C10.84 21.18 10.37 21.95 9.1 22C7.79 22.05 6.8 20.68 5.96 19.47C4.25 17 2.94 12.45 4.7 9.39C5.57 7.87 7.13 6.91 8.82 6.88C10.1 6.86 11.32 7.75 12.11 7.75C12.89 7.75 14.37 6.68 15.92 6.84C16.57 6.87 18.39 7.1 19.56 8.82C19.47 8.88 17.39 10.1 17.41 12.63C17.44 15.65 20.06 16.66 20.1 16.67C20.08 16.74 19.67 18.11 18.71 19.5ZM15.97 4.17C16.63 3.37 17.07 2.28 16.95 1C15.96 1.04 14.76 1.66 14.05 2.49C13.44 3.19 12.91 4.29 13.06 5.54C14.16 5.63 15.3 4.98 15.97 4.17Z"/>
@@ -133,27 +138,90 @@ section: "app"
                     </a>
             </div>
 
-            <div data-i18n="promo" class="mb-8 rounded-2xl px-4 py-3 text-sm font-display text-white border border-cosmic-green/30 bg-cosmic-green/10">🎁 <strong>Premium offert pendant 7 jours</strong> dès l'installation, sur iOS et Android</div>
+            
+                <div data-i18n="promo" class="mb-8 rounded-2xl px-4 py-3 text-sm font-display text-white border border-cosmic-green/30 bg-cosmic-green/10">🎁 <strong>Premium offert pendant 7 jours</strong> dès l'installation, sur iOS et Android</div>
 
+            
+            </div>
+            <div class="relative flex items-center justify-center min-h-[22rem]">
+                <div class="absolute w-72 h-72 md:w-96 md:h-96 bg-cosmic-purple rounded-full cosmic-glow"></div>
+                <img src="./assets/screen-planetes.jpg" alt="AstroCalcul : écran de sélection des planètes" class="hero-shot relative z-10 h-[26rem] md:h-[30rem] w-auto rounded-3xl border-4 border-white/10 shadow-2xl -rotate-3" onerror="this.style.display='none'">
+                <img src="./assets/screen-robi.jpg" alt="AstroCalcul : Robi explique le calcul" class="hero-shot hidden sm:block absolute z-20 right-0 bottom-0 h-72 md:h-80 w-auto rounded-3xl border-4 border-white/10 shadow-2xl rotate-6" onerror="this.style.display='none'">
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <div data-lang="fr">
+<div class="text-center max-w-2xl mx-auto mb-10"><h2 class="text-3xl md:text-4xl font-display font-bold mb-3">Bien plus qu'un simple jeu de calcul</h2><p class="text-gray-300">Une vraie application éducative : elle enseigne la méthode, suit la progression et donne envie de revenir s'entraîner.</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🧮</div><h3 class="font-display font-bold text-white text-lg mb-2">4 opérations, 3 niveaux</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Addition, soustraction, multiplication et division avec 3 niveaux adaptés à l'âge, plus un niveau avancé personnalisable pour les enfants plus à l'aise.</p></div>
+<div class="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🪐</div><h3 class="font-display font-bold text-white text-lg mb-2">Fractions, étape par étape</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Des planètes à colorier en quartiers, puis comparer (plus grand, égal, plus petit), additionner, soustraire et simplifier. Chaque étape prépare la suivante.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🏅</div><h3 class="font-display font-bold text-white text-lg mb-2">Badges à 7 niveaux</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Du débutant à la légende, par compétence. Séries de réussite et flamme quotidienne motivent à revenir s'entraîner.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">👨‍👩‍👧</div><h3 class="font-display font-bold text-white text-lg mb-2">Un profil par enfant</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Chaque enfant a son espace, sa progression et ses badges. Idéal pour une fratrie.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">📊</div><h3 class="font-display font-bold text-white text-lg mb-2">Tableau de bord parent</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Historique des sessions, score de qualité et repérage précis des tables ou notions qui posent encore problème.</p></div>
+<div class="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">💡</div><h3 class="font-display font-bold text-white text-lg mb-2">Robi enseigne la méthode</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Les aides ne donnent pas la réponse : elles montrent comment faire, par exemple remettre deux fractions au même dénominateur avant de laisser l'enfant finir seul.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🚀</div><h3 class="font-display font-bold text-white text-lg mb-2">Un univers spatial immersif</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Astronaute mascotte, animations, fusée, confettis, musique et effets sonores : chaque session devient une mini-aventure.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🪙</div><h3 class="font-display font-bold text-white text-lg mb-2">AstroPièces à gagner</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Gagnées en s'entraînant, elles débloquent 5 mini-jeux et du contenu à découvrir dans la galaxie.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🌍</div><h3 class="font-display font-bold text-white text-lg mb-2">Français, néerlandais, anglais</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">L'application et ses explications existent dans les trois langues.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔊</div><h3 class="font-display font-bold text-white text-lg mb-2">Énoncés lus à voix haute</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Pour les enfants qui lisent encore difficilement : l'application lit les énoncés.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔒</div><h3 class="font-display font-bold text-white text-lg mb-2">Verrou parental par code PIN</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Les réglages et les achats sont protégés.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🖨️</div><h3 class="font-display font-bold text-white text-lg mb-2">Badges imprimables</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">L'enfant affiche fièrement sa collection.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔁</div><h3 class="font-display font-bold text-white text-lg mb-2">Mode Révision</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Un mode séparé, avec ses propres badges, pour consolider les acquis dans la durée.</p></div>
+</div>
+</div>
+<div data-lang="en" lang="en" data-nosnippet style="display:none">
+<div class="text-center max-w-2xl mx-auto mb-10"><h2 class="text-3xl md:text-4xl font-display font-bold mb-3">Much more than a simple maths game</h2><p class="text-gray-300">A real educational app: it teaches the method, tracks progress and makes kids want to come back and practise.</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🧮</div><h3 class="font-display font-bold text-white text-lg mb-2">4 operations, 3 levels</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Addition, subtraction, multiplication and division with 3 age-based levels, plus a customisable advanced level for confident kids.</p></div>
+<div class="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🪐</div><h3 class="font-display font-bold text-white text-lg mb-2">Fractions, step by step</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Planets to colour in quarters, then compare (greater, equal, smaller), add, subtract and simplify. Each step prepares the next.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🏅</div><h3 class="font-display font-bold text-white text-lg mb-2">7-level badges</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">From beginner to legend, per skill. Winning streaks and a daily flame motivate kids to come back and practise.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">👨‍👩‍👧</div><h3 class="font-display font-bold text-white text-lg mb-2">One profile per child</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Each child has their own space, progress and badges. Ideal for siblings.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">📊</div><h3 class="font-display font-bold text-white text-lg mb-2">Parent dashboard</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Session history, quality score and a precise view of the tables or topics that still cause trouble.</p></div>
+<div class="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">💡</div><h3 class="font-display font-bold text-white text-lg mb-2">Robi teaches the method</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Hints don't give the answer: they show how to do it, for example putting two fractions over the same denominator before letting the child finish alone.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🚀</div><h3 class="font-display font-bold text-white text-lg mb-2">An immersive space universe</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Astronaut mascot, animations, rocket, confetti, music and sound effects: every session becomes a mini adventure.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🪙</div><h3 class="font-display font-bold text-white text-lg mb-2">AstroCoins to earn</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Earned by practising, they unlock 5 mini-games and content to discover in the galaxy.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🌍</div><h3 class="font-display font-bold text-white text-lg mb-2">French, Dutch, English</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">The app and its explanations are available in all three languages.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔊</div><h3 class="font-display font-bold text-white text-lg mb-2">Questions read aloud</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">For children who still struggle to read: the app reads the questions out.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔒</div><h3 class="font-display font-bold text-white text-lg mb-2">Parental PIN lock</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Settings and purchases are protected.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🖨️</div><h3 class="font-display font-bold text-white text-lg mb-2">Printable badges</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Children proudly display their collection.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔁</div><h3 class="font-display font-bold text-white text-lg mb-2">Review mode</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">A separate mode with its own badges, to consolidate learning over time.</p></div>
+</div>
+</div>
+<div data-lang="nl" lang="nl" data-nosnippet style="display:none">
+<div class="text-center max-w-2xl mx-auto mb-10"><h2 class="text-3xl md:text-4xl font-display font-bold mb-3">Veel meer dan een rekenspelletje</h2><p class="text-gray-300">Een echte educatieve app: ze leert de methode, volgt de vooruitgang op en zorgt dat kinderen graag terugkomen om te oefenen.</p></div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🧮</div><h3 class="font-display font-bold text-white text-lg mb-2">4 bewerkingen, 3 niveaus</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Optellen, aftrekken, vermenigvuldigen en delen met 3 niveaus volgens leeftijd, plus een aanpasbaar gevorderd niveau voor kinderen die het goed kunnen.</p></div>
+<div class="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🪐</div><h3 class="font-display font-bold text-white text-lg mb-2">Breuken, stap voor stap</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Planeten om in te kleuren in kwarten, daarna vergelijken (groter, gelijk, kleiner), optellen, aftrekken en vereenvoudigen. Elke stap bereidt de volgende voor.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🏅</div><h3 class="font-display font-bold text-white text-lg mb-2">Badges met 7 niveaus</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Van beginner tot legende, per vaardigheid. Reeksen en een dagelijkse vlam motiveren om terug te komen oefenen.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">👨‍👩‍👧</div><h3 class="font-display font-bold text-white text-lg mb-2">Eén profiel per kind</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Elk kind heeft zijn eigen ruimte, vooruitgang en badges. Ideaal voor broers en zussen.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">📊</div><h3 class="font-display font-bold text-white text-lg mb-2">Dashboard voor ouders</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Geschiedenis van de sessies, kwaliteitsscore en een duidelijk beeld van de tafels of onderdelen die nog moeilijk gaan.</p></div>
+<div class="sm:col-span-2 rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">💡</div><h3 class="font-display font-bold text-white text-lg mb-2">Robi leert de methode</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">De hulp geeft het antwoord niet: ze toont hoe het moet, bijvoorbeeld twee breuken op dezelfde noemer brengen voordat het kind zelf verdergaat.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🚀</div><h3 class="font-display font-bold text-white text-lg mb-2">Een meeslepend ruimteuniversum</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Astronaut als mascotte, animaties, raket, confetti, muziek en geluidseffecten: elke sessie wordt een mini-avontuur.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🪙</div><h3 class="font-display font-bold text-white text-lg mb-2">AstroMunten om te verdienen</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Je verdient ze door te oefenen en ze ontgrendelen 5 minispellen en inhoud om te ontdekken in het melkwegstelsel.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🌍</div><h3 class="font-display font-bold text-white text-lg mb-2">Frans, Nederlands, Engels</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">De app en haar uitleg bestaan in alle drie de talen.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔊</div><h3 class="font-display font-bold text-white text-lg mb-2">Opgaven worden voorgelezen</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Voor kinderen die nog moeilijk lezen: de app leest de opgaven voor.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔒</div><h3 class="font-display font-bold text-white text-lg mb-2">Ouderslot met pincode</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Instellingen en aankopen zijn beveiligd.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🖨️</div><h3 class="font-display font-bold text-white text-lg mb-2">Afdrukbare badges</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Je kind toont met trots zijn verzameling.</p></div>
+<div class="rounded-3xl border border-white/10 bg-white/5 hover:border-cosmic-cyan/40 transition-colors p-6"><div class="text-3xl mb-3">🔁</div><h3 class="font-display font-bold text-white text-lg mb-2">Herhalingsmodus</h3><p class="text-sm text-gray-300 leading-relaxed" style="margin:0">Een aparte modus met eigen badges om de leerstof op lange termijn te verankeren.</p></div>
+</div>
+</div>
+
+        </section>
+
+        <section class="mb-16">
             <div class="shots mb-2">
-                <img src="./assets/screen-planetes.png" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
-                <img src="./assets/screen-robi.png" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
-                <img src="./assets/screen-jeux.png" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
-                <img src="./assets/screen-revision.png" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
-                <img src="./assets/screen-galaxie.png" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
+                <img src="./assets/screen-planetes.jpg" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
+                <img src="./assets/screen-robi.jpg" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
+                <img src="./assets/screen-jeux.jpg" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
+                <img src="./assets/screen-revision.jpg" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
+                <img src="./assets/screen-galaxie.jpg" alt="AstroCalcul" loading="lazy" onerror="this.style.display='none'">
             </div>
 
-            <div data-lang="fr" class="article-body">
-<p>AstroCalcul n'est pas qu'un jeu : c'est une vraie application éducative, présentée comme une aventure spatiale. Robi, le professeur, explique tous les calculs. L'enfant s'entraîne aux additions, soustractions, tables de multiplication et divisions, progresse à son rythme et gagne des récompenses en explorant la galaxie. Sans publicité, sans abonnement, conçue par un papa développeur.</p>
-<h2>Ce que fait votre enfant dans l'application</h2>
-<div class="grid sm:grid-cols-2 gap-4 not-prose">
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Les 4 opérations</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Additions, soustractions, tables de multiplication et divisions, par niveaux progressifs qui s&#x27;adaptent à son rythme.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Robi, le professeur</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Robi explique tous les calculs, étape par étape, avec des méthodes visuelles claires : ce n&#x27;est pas juste un jeu, c&#x27;est une app qui apprend. Avec « Explique-moi mon calcul » (Premium), il détaille aussi le calcul précis où l&#x27;enfant bloque.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Révision intelligente</h3><p style="margin:0;font-size:.95rem;line-height:1.6">L&#x27;application repère les erreurs de l&#x27;enfant et lui propose des révisions ciblées pour progresser.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">5 mini-jeux</h3><p style="margin:0;font-size:.95rem;line-height:1.6">En s&#x27;entraînant, l&#x27;enfant gagne des AstroPièces pour débloquer 5 mini-jeux : Astro Target, Répare la fusée, Cache-cache avec Robi, Reconstitue le calcul et Le Marché Spatial.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Série quotidienne</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Une flamme qui grandit à chaque jour de connexion, des avatars bonus à débloquer, et une série cassée récupérable avec des AstroPièces.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Exploration de la galaxie</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Un voyage du Soleil jusqu&#x27;à Pluton, puis vers les lunes du système solaire, avec un fait à apprendre à chaque étape.</p></div>
-</div>
+            
+        </section>
+
+        <article class="glass-panel rounded-3xl p-6 md:p-10 max-w-3xl mx-auto">
+<div data-lang="fr" class="article-body">
 <h2>Pour les parents</h2>
 <ul>
 <li><strong>Sans publicité</strong> et sans suivi de l'activité de votre enfant.</li>
@@ -175,16 +243,6 @@ section: "app"
 <h3 class="font-display font-bold text-white text-lg mt-5 mb-1">Convient-elle à un enfant en difficulté en maths ?</h3><p>Oui. La progression par petits paliers, la révision qui cible les erreurs et le côté jeu aident l&#x27;enfant à reprendre confiance, à son rythme.</p>
 </div>
 <div data-lang="en" lang="en" data-nosnippet class="article-body" style="display:none">
-<p>AstroCalcul is not just a game: it is a real educational app, presented as a space adventure. Robi, the teacher, explains every calculation. Children practice addition, subtraction, multiplication tables and division, progress at their own pace and earn rewards while exploring the galaxy. No ads, no subscription, built by a developer dad.</p>
-<h2>What your child does in the app</h2>
-<div class="grid sm:grid-cols-2 gap-4 not-prose">
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">The 4 operations</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Addition, subtraction, multiplication tables and division, in progressive levels that adapt to the child&#x27;s pace.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Robi, the teacher</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Robi explains every calculation, step by step, with clear visual methods: it is not just a game, it is an app that teaches. With &quot;Explain my calculation&quot; (Premium), he also breaks down the exact calculation the child is stuck on.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Smart review</h3><p style="margin:0;font-size:.95rem;line-height:1.6">The app spots the child&#x27;s mistakes and offers targeted review to help them improve.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">5 mini-games</h3><p style="margin:0;font-size:.95rem;line-height:1.6">By practicing, the child earns AstroCoins to unlock 5 mini-games: Astro Target, Fix the Rocket, Hide-and-Seek with Robi, Rebuild the Equation and The Space Market.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Daily streak</h3><p style="margin:0;font-size:.95rem;line-height:1.6">A flame that grows with every day of play, bonus avatars to unlock, and a broken streak that can be recovered with AstroCoins.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Exploring the galaxy</h3><p style="margin:0;font-size:.95rem;line-height:1.6">A journey from the Sun to Pluto, then on to the moons of the solar system, with a fact to learn at every stop.</p></div>
-</div>
 <h2>For parents</h2>
 <ul>
 <li><strong>No ads</strong> and no tracking of your child's activity.</li>
@@ -206,16 +264,6 @@ section: "app"
 <h3 class="font-display font-bold text-white text-lg mt-5 mb-1">Is it suitable for a child who struggles with math?</h3><p>Yes. Small steps, review that targets mistakes and the game format help the child regain confidence at their own pace.</p>
 </div>
 <div data-lang="nl" lang="nl" data-nosnippet class="article-body" style="display:none">
-<p>AstroCalcul is niet zomaar een spel: het is een echte educatieve app, verpakt als ruimte-avontuur. Robi, de leraar, legt alle berekeningen uit. Uw kind oefent optellen, aftrekken, tafels van vermenigvuldiging en delen, gaat vooruit in eigen tempo en verdient beloningen terwijl het de melkweg verkent. Zonder reclame, zonder abonnement, gemaakt door een developer-papa.</p>
-<h2>Wat uw kind in de app doet</h2>
-<div class="grid sm:grid-cols-2 gap-4 not-prose">
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">De 4 bewerkingen</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Optellen, aftrekken, tafels van vermenigvuldiging en delen, in progressieve niveaus die zich aanpassen aan het tempo van uw kind.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Robi, de leraar</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Robi legt alle berekeningen stap voor stap uit, met duidelijke visuele methodes: het is niet zomaar een spel, het is een app die iets leert. Met &quot;Leg mijn berekening uit&quot; (Premium) legt hij ook de exacte som uit waar uw kind vastloopt.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Slim herhalen</h3><p style="margin:0;font-size:.95rem;line-height:1.6">De app merkt de fouten van uw kind op en stelt gerichte herhalingen voor om vooruit te gaan.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">5 minigames</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Door te oefenen verdient uw kind AstroMunten om 5 minigames te ontgrendelen: Astro Target, Repareer de raket, Verstoppertje met Robi, Herbouw de som en De Ruimtemarkt.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">Dagelijkse reeks</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Een vlam die elke dag groeit, bonusavatars om te ontgrendelen en een verbroken reeks die hersteld kan worden met AstroMunten.</p></div>
-<div class="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 class="font-display font-bold text-white text-lg mb-2">De melkweg verkennen</h3><p style="margin:0;font-size:.95rem;line-height:1.6">Een reis van de Zon naar Pluto en daarna naar de manen van het zonnestelsel, met bij elke stop iets nieuws om te leren.</p></div>
-</div>
 <h2>Voor ouders</h2>
 <ul>
 <li><strong>Zonder reclame</strong> en zonder opvolging van de activiteit van uw kind.</li>
@@ -237,6 +285,7 @@ section: "app"
 <h3 class="font-display font-bold text-white text-lg mt-5 mb-1">Is ze geschikt voor een kind dat moeite heeft met rekenen?</h3><p>Ja. Kleine stapjes, herhaling die de fouten aanpakt en het spelelement helpen uw kind om vertrouwen terug te winnen, in eigen tempo.</p>
 </div>
 
+            
             <div class="mt-10 rounded-2xl p-6 md:p-8 text-center relative overflow-hidden border border-white/10 bg-gradient-to-r from-cosmic-pink/10 via-transparent to-cosmic-blue/10">
                 <h3 data-i18n="cta_title" class="text-xl md:text-2xl font-display font-bold mb-3">Prêt à commencer l'aventure ?</h3>
                 <p data-i18n="cta_text" class="text-gray-300 text-sm max-w-xl mx-auto mb-5">Téléchargez AstroCalcul et transformez les devoirs de maths en un jeu d'exploration.</p>
@@ -270,6 +319,7 @@ section: "app"
                     </a>
                 </div>
             </div>
+
         </article>
     </main>
 
