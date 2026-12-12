@@ -15,9 +15,9 @@
 {%- if page.is_home -%}
   {%- assign idx = "" -%}
   {%- assign logo_href = "#" -%}
-  {%- assign cta_href = "#simulator" -%}
-  {%- assign cta_key = "nav_cta_demo" -%}
-  {%- assign cta_txt = "ESSAYER LA DÉMO" -%}
+  {%- assign cta_href = "#download-cta" -%}
+  {%- assign cta_key = "nav_cta_dl" -%}
+  {%- assign cta_txt = "TÉLÉCHARGER" -%}
 {%- else -%}
   {%- assign idx = root | append: "index.html" -%}
   {%- assign logo_href = idx -%}
@@ -57,7 +57,7 @@
         <div id="mobile-menu" class="hidden {{ w }} mx-auto mt-3 pt-3 border-t border-white/10 flex flex-col space-y-1 text-sm font-bold">
             <div data-i18n="grp_app" class="px-2 pt-1 pb-0.5 text-[10px] font-extrabold tracking-widest text-gray-500 uppercase font-display">Découvrir</div>
             <a href="{{ root }}application-calcul-mental-enfants.html" data-i18n="nav_app" class="py-2.5 px-2 rounded-lg {% if page.section == 'app' %}text-cosmic-cyan hover:bg-white/5{% else %}text-gray-200 hover:bg-white/5 hover:text-cosmic-cyan{% endif %} transition-colors">L'application</a>
-            <a href="{{ idx }}#preview" onclick="toggleMobileMenu()" data-i18n="nav_features" class="py-2.5 px-2 rounded-lg text-gray-200 hover:bg-white/5 hover:text-cosmic-cyan transition-colors">Fonctionnalités</a>
+            <a href="{{ idx }}#fonctions" onclick="toggleMobileMenu()" data-i18n="nav_features" class="py-2.5 px-2 rounded-lg text-gray-200 hover:bg-white/5 hover:text-cosmic-cyan transition-colors">Fonctionnalités</a>
             <a href="{{ idx }}#parents" onclick="toggleMobileMenu()" data-i18n="nav_parents" class="py-2.5 px-2 rounded-lg text-gray-200 hover:bg-white/5 hover:text-cosmic-pink transition-colors">Espace Parents</a>
             <div data-i18n="grp_res" class="px-2 pt-2 pb-0.5 text-[10px] font-extrabold tracking-widest text-gray-500 uppercase font-display">Ressources</div>
             <a href="{{ root }}blog/index.html" data-i18n="nav_blog" class="py-2.5 px-2 rounded-lg {% if page.section == 'blog' %}text-cosmic-green hover:bg-white/5{% else %}text-gray-200 hover:bg-white/5 hover:text-cosmic-green{% endif %} transition-colors">Conseils & articles</a>
